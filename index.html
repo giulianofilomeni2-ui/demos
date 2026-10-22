@@ -2,141 +2,567 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Giuliano Filomeni · Desarrollo web con IA</title>
-<meta name="description" content="Portfolio de Giuliano Filomeni: sitios y apps web para negocios, desarrollados con inteligencia artificial. Córdoba, Argentina.">
-<meta property="og:title" content="Giuliano Filomeni · Desarrollo web con IA">
-<meta property="og:description" content="Sitios y apps web para negocios, desarrollados con IA.">
-<meta property="og:image" content="assets/og.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f2ec'/%3E%3Crect x='6' y='6' width='20' height='20' fill='%23d9381e'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Giuliano Filomeni · Portfolio</title>
+<meta name="description" content="Portfolio de Giuliano Filomeni: sitios y apps web para negocios. Córdoba, Argentina.">
+<meta name="theme-color" content="#a51b1d">
+
+<!-- Vista previa del link en WhatsApp, LinkedIn y Gmail: og:url y og:image van absolutas. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Giuliano Filomeni">
+<meta property="og:url" content="https://giulianofilomeni2-ui.github.io/demos/">
+<meta property="og:title" content="Giuliano Filomeni · Portfolio">
+<meta property="og:description" content="Sitios y apps web para negocios. Siete proyectos para recorrer completos.">
+<meta property="og:image" content="https://giulianofilomeni2-ui.github.io/demos/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a51b1d'/%3E%3Ctext x='16' y='22' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='14' fill='%23fff' text-anchor='middle'%3EGF%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+
 <style>
-:root{--bg:#f4f2ec;--ink:#1b1b1a;--soft:#5d5b56;--line:#d9d5ca;--acc:#d9381e;--card:#fff}
+:root{
+  --bg:#a51b1d; --sombra:rgba(0,0,0,.24);
+  --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --g:20px;            /* margen lateral */
+  --gap:6px;           /* entre tarjetas */
+  --n:7;               /* cantidad de proyectos */
+  --top:50svh;         /* dónde arranca la tira */
+  --cw:min(calc((100vw - (var(--n) - 1) * var(--gap)) / var(--n)), 27svh);
+  --ch:calc(var(--cw) * .667);
+  --fs:min(40svh, 27vw);   /* letras de fondo */
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:400 17px/1.6 Archivo,system-ui,sans-serif}
-a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
-nav b{font-family:"Archivo Black";font-size:18px}
-nav a{text-decoration:none;font-weight:600;font-size:15px;margin-left:22px}
-nav a:hover{color:var(--acc)}
-.hero{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;padding:70px 0 80px;border-bottom:2px solid var(--ink)}
-.tag{color:var(--acc);font-weight:600;margin-bottom:14px}
-h1{font-family:"Archivo Black";font-size:clamp(38px,6.5vw,72px);line-height:1.02;letter-spacing:-1.5px}
-.hero p{max-width:560px;margin-top:22px;color:var(--soft);font-size:19px}
-.foto{width:210px;height:210px;border-radius:50%;object-fit:cover;border:4px solid var(--card);box-shadow:0 10px 30px #0002}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
-.btn.p{background:var(--ink);color:var(--bg)}
-.btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
-h2{font-family:"Archivo Black";font-size:30px;margin:80px 0 30px;display:flex;gap:16px;align-items:center}
-h2:after{content:"";flex:1;border-top:1px solid var(--line)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.card{background:var(--card);border-radius:16px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;border:1px solid var(--line)}
-.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px #0000001f}
-.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-bottom:1px solid var(--line)}
-.card div{padding:20px 22px 24px}
-.card small{color:var(--acc);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
-.card h3{font-family:"Archivo Black";font-size:22px;margin:4px 0 8px}
-.card p{color:var(--soft);font-size:15.5px}
-.card span{display:inline-block;margin-top:14px;font-weight:600;font-size:15px}
-.card:hover span{color:var(--acc)}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.cols p{color:var(--soft);margin-bottom:12px}
-ul.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-.chips li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px}
-footer{margin:90px 0 0;padding:50px 0 60px;border-top:2px solid var(--ink)}
-footer h2{margin-top:0}
-.contacto{display:flex;flex-wrap:wrap;gap:12px}
-.fin{margin-top:40px;color:var(--soft);font-size:14px}
+html,body{height:100%}
+body{background:var(--bg);color:#fff;font:500 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden;transition:background-color .7s ease}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%;height:auto}
+.mono{font:400 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.02em}
+
+/* grano, para que el color no quede plano */
+.grano{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.pill{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:rgba(0,0,0,.16);font:400 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.02em;transition:background .2s}
+.pill svg{width:12px;height:12px}
+
+/* ---------- escena principal ---------- */
+.escena{position:fixed;inset:0;overflow:hidden}
+.fondo span{position:absolute;left:50%;transform:translateX(-50%);font:800 var(--fs)/.74 var(--sans);letter-spacing:-.065em;color:var(--sombra);white-space:nowrap;transition:color .7s ease;user-select:none}
+.fondo .port{bottom:calc(100% - var(--top) - var(--fs) * .02)}
+.fondo .folio{top:calc(var(--top) + var(--ch) + var(--fs) * .07)}
+
+.arriba{position:absolute;top:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:clamp(28px,6vw,72px);z-index:5}
+.logo{font:400 23px/1 Anton,var(--sans);letter-spacing:.01em}
+
+.titulo{position:absolute;left:var(--g);bottom:calc(100% - var(--top) + 12px);font:600 clamp(46px,5.9vw,104px)/.86 var(--sans);letter-spacing:-.05em;z-index:2}
+.meta{position:absolute;left:29vw;right:var(--g);bottom:calc(100% - var(--top) + 16px);display:grid;grid-template-columns:1fr auto auto auto;gap:0 6vw;z-index:2}
+.meta span{white-space:nowrap}
+.meta.cambia span{animation:entra .45s ease both}
+.meta span:nth-child(2){animation-delay:.04s}.meta span:nth-child(3){animation-delay:.08s}.meta span:nth-child(4){animation-delay:.12s}
+@keyframes entra{from{opacity:0;transform:translateY(5px)}}
+.punto{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px;background:#fff}
+.punto.verde{background:#4cd964;box-shadow:0 0 0 3px rgba(76,217,100,.25)}
+.punto.ambar{background:#ffc53d;box-shadow:0 0 0 3px rgba(255,197,61,.25)}
+
+.tira{position:absolute;top:var(--top);left:50%;transform:translateX(-50%);display:flex;align-items:flex-start;gap:var(--gap);list-style:none;z-index:3}
+.carta{display:block;position:relative;width:var(--cw);height:var(--ch);border-radius:4px;overflow:hidden;background:rgba(0,0,0,.25);transition:height .55s cubic-bezier(.2,.8,.2,1),transform .3s}
+.carta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;transition:opacity .45s}
+.carta .m{opacity:0}
+.carta.activa{height:calc(var(--ch) * 2)}
+.carta.activa .m{opacity:1}
+.carta.activa .d{opacity:0}
+.carta .abrir{position:absolute;left:8px;bottom:8px;opacity:0;transform:translateY(6px);transition:opacity .3s .15s,transform .3s .15s;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.carta.activa .abrir{opacity:1;transform:none}
+
+.contador{position:absolute;left:var(--g);bottom:18px;width:255px;display:flex;align-items:center;gap:12px;z-index:3}
+.contador i{position:relative;flex:1;height:1px;background:rgba(255,255,255,.4)}
+.contador b{position:absolute;top:-1px;left:0;width:calc(100% / var(--n));height:3px;background:#fff;transition:left .5s cubic-bezier(.2,.8,.2,1)}
+.pista{position:absolute;right:var(--g);bottom:18px;z-index:3;opacity:.8}
+
+/* ---------- contacto ---------- */
+.capa{position:fixed;inset:0;z-index:60;display:flex;justify-content:center;align-items:flex-start;padding:70px 16px 16px;background:rgba(0,0,0,.35);opacity:0;transition:opacity .25s}
+.capa.abierta{opacity:1}
+.caja{width:min(520px,100%);background:rgba(14,12,12,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:14px;padding:22px 24px 24px;transform:translateY(-8px);transition:transform .25s}
+.capa.abierta .caja{transform:none}
+.caja .fila{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.canal{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;font:600 clamp(24px,4vw,32px)/1.1 var(--sans);letter-spacing:-.03em}
+.canal + .canal{box-shadow:0 -1px 0 rgba(255,255,255,.1)}
+.canal small{font:400 12px/1.3 var(--mono);text-transform:uppercase;opacity:.6;text-align:right;overflow-wrap:anywhere}
+
+/* ---------- ficha de cada proyecto ---------- */
+.ficha{position:fixed;inset:0;z-index:50;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);opacity:0;transform:translateY(24px);transition:opacity .4s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.ficha.abierta{opacity:1;transform:none}
+.f-barra{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:16px var(--g);background:linear-gradient(var(--bg) 40%,transparent)}
+.f-env{max-width:1240px;margin:0 auto;padding:0 var(--g)}
+
+.f-portada{padding:clamp(24px,5vh,56px) 0 clamp(56px,9vh,100px)}
+.f-meta{display:flex;flex-wrap:wrap;gap:6px 4vw;opacity:.92}
+.f-nombre{font:600 clamp(64px,12.5vw,200px)/.86 var(--sans);letter-spacing:-.055em;margin:20px 0 22px}
+.f-frase{font:500 clamp(21px,2.3vw,32px)/1.22 var(--sans);letter-spacing:-.02em;max-width:30ch}
+.f-nota{display:flex;gap:14px;align-items:flex-start;margin-top:26px;max-width:640px;padding:16px 18px;border-radius:10px;background:rgba(0,0,0,.2)}
+.f-nota .punto{flex:none;margin:6px 0 0}
+.f-nota p{font-size:16px;line-height:1.5}
+.f-nota b{font-weight:600}
+.f-nota a{text-decoration:underline;text-underline-offset:3px}
+
+/* compu + celu */
+.forma{position:relative;margin-top:clamp(40px,7vh,80px);container-type:inline-size;padding-bottom:6cqw}
+.compu{width:84%;border-radius:10px;overflow:hidden;background:#0e0e0e;box-shadow:0 50px 90px -40px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.07)}
+.compu .barrita{height:30px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#1c1c1c}
+.compu .barrita i{width:10px;height:10px;border-radius:50%;background:#3b3b3b}
+.compu img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.forma .telefono{position:absolute;right:0;bottom:0;--tw:25cqw}
+
+/* el celu */
+.telefono{--tw:min(330px,72vw);position:relative;width:var(--tw);padding:calc(var(--tw) * .034);border-radius:calc(var(--tw) * .16);background:#0b0b0c;box-shadow:inset 0 0 0 calc(var(--tw) * .007) #3a3a3e,0 50px 80px -34px rgba(0,0,0,.7)}
+.telefono .lado{position:absolute;width:calc(var(--tw) * .012);background:#1e1e21;border-radius:2px}
+.telefono .l1{left:calc(var(--tw) * -.01);top:18%;height:6%}
+.telefono .l2{left:calc(var(--tw) * -.01);top:27%;height:11%}
+.telefono .l3{right:calc(var(--tw) * -.01);top:24%;height:15%}
+.pantalla{position:relative;aspect-ratio:390/844;border-radius:calc(var(--tw) * .128);overflow:hidden;background:#000;display:flex;flex-direction:column}
+.estado-bar{flex:none;height:6%;display:flex;justify-content:space-between;align-items:center;padding:0 9%;font:600 calc(var(--tw) * .042)/1 var(--sans);color:#fff;background:#000;position:relative}
+.estado-bar::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-40%);width:30%;height:62%;background:#000;border-radius:99px;box-shadow:0 0 0 1px #111}
+.estado-bar span:last-child{display:flex;gap:4px;align-items:center}
+.estado-bar svg{width:calc(var(--tw) * .05);height:calc(var(--tw) * .05)}
+.contenido{position:relative;flex:1;overflow:hidden;background:#111}
+.contenido img{width:100%;height:100%;object-fit:cover;object-position:top}
+.contenido iframe{position:absolute;top:0;left:0;width:390px;height:794px;border:0;transform-origin:0 0;background:#fff}
+
+.f-sec{padding:clamp(64px,11vh,130px) 0}
+.etiqueta{display:flex;align-items:center;gap:12px;margin-bottom:22px;opacity:.85}
+.etiqueta::before{content:"";width:28px;height:1px;background:currentColor}
+.f-sec h3{font:600 clamp(34px,4.6vw,64px)/1 var(--sans);letter-spacing:-.045em;max-width:18ch}
+
+.pasos{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;margin-top:clamp(36px,7vh,72px);position:relative}
+.pasos::before{content:"";position:absolute;top:27px;left:28px;right:28px;border-top:1.5px dashed rgba(255,255,255,.35)}
+.pasos li{position:relative}
+.circulo{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7);font:500 14px var(--mono);position:relative}
+.pasos .mono{display:block;margin:22px 0 10px;opacity:.75}
+.pasos p{font-size:clamp(17px,1.5vw,20px);line-height:1.5;max-width:34ch}
+
+.f-celu{display:grid;grid-template-columns:auto 1fr;gap:8vw;align-items:center}
+.celu-col{display:flex;flex-direction:column;align-items:center;gap:18px}
+.probar{display:inline-flex;align-items:center;gap:9px;padding:13px 20px;border-radius:999px;background:#fff;color:#111;font:600 15px var(--sans);transition:transform .2s}
+.probar svg{width:14px;height:14px}
+.f-celu p.texto{font-size:clamp(17px,1.5vw,20px);line-height:1.55;margin-top:18px;max-width:44ch;opacity:.92}
+.tiene{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px}
+.tiene li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:22px 10px 18px;border-radius:12px;background:rgba(0,0,0,.18);font-weight:600;font-size:14.5px;line-height:1.25}
+.tiene svg{width:30px;height:30px}
+
+.extra{display:grid;grid-template-columns:1fr auto;gap:7vw;align-items:center}
+.extra p.texto{font-size:clamp(17px,1.5vw,20px);line-height:1.55;margin-top:18px;max-width:42ch;opacity:.92}
+.extra .tels{display:flex;gap:22px;align-items:flex-start}
+.extra .tels .telefono{--tw:min(250px,40vw)}
+.extra .tels .telefono:nth-child(2){margin-top:60px}
+
+.f-cierre{padding:clamp(48px,8vh,90px) 0 clamp(80px,14vh,150px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:40px}
+.boton{display:inline-flex;align-items:center;gap:10px;padding:17px 28px;border-radius:999px;background:#fff;color:#111;font:600 17px var(--sans);transition:transform .2s}
+.boton.borde{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.botones{display:flex;flex-wrap:wrap;gap:10px}
+.siguiente{text-align:right}
+.siguiente b{display:block;font:600 clamp(40px,6.5vw,96px)/.9 var(--sans);letter-spacing:-.05em;margin-top:10px}
+
+@media (hover:hover){
+  .pill:hover{background:rgba(0,0,0,.3)}
+  .carta:not(.activa):hover{transform:translateY(-3px)}
+  .probar:hover,.boton:hover{transform:translateY(-2px)}
+  .siguiente:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
+}
+
+@media (max-width:900px){
+  .f-celu{grid-template-columns:1fr;justify-items:center;text-align:left}
+  .f-celu > div:last-child{width:100%}
+  .extra{grid-template-columns:1fr}
+  .extra .tels{justify-content:center}
+}
 @media (max-width:760px){
- nav a:not(:last-child){display:none}
- .hero{grid-template-columns:1fr;padding:40px 0 56px}
- .foto{width:130px;height:130px;order:-1}
- .grid,.cols{grid-template-columns:1fr}
- h2{margin-top:60px}
+  :root{--g:16px;--top:51svh;--cw:41vw;--fs:33vw}
+  .fondo .port{top:74px;bottom:auto}
+  .fondo .folio{top:calc(var(--top) + var(--ch) * 2 + 22px)}
+  .arriba{left:var(--g);right:var(--g);transform:none;justify-content:space-between;top:14px}
+  .titulo{font-size:15.5vw;bottom:calc(100% - var(--top) + 64px)}
+  .meta{left:var(--g);grid-template-columns:1fr 1fr;gap:4px 14px;font-size:10.5px;bottom:calc(100% - var(--top) + 14px)}
+  .meta span{white-space:normal}
+  .tira{left:0;transform:none;width:100%;height:calc(var(--ch) * 2 + 12px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:0 calc(50vw - var(--cw) / 2);scrollbar-width:none}
+  .tira::-webkit-scrollbar{display:none}
+  .tira li{scroll-snap-align:center;flex:none}
+  .contador{width:118px}
+  .pista{font-size:10px}
+  .f-portada{padding:clamp(16px,3vh,30px) 0 clamp(48px,8vh,70px)}
+  .pasos{grid-template-columns:1fr;gap:34px}
+  .pasos::before{top:28px;bottom:28px;left:27px;right:auto;border-top:0;border-left:1.5px dashed rgba(255,255,255,.35)}
+  .pasos li{display:grid;grid-template-columns:56px 1fr;column-gap:18px}
+  .pasos .circulo{grid-row:span 2}
+  .pasos .mono{margin:4px 0 6px}
+  .tiene{grid-template-columns:1fr 1fr}
+  .extra .tels .telefono{--tw:42vw}
+  .extra .tels .telefono:nth-child(2){margin-top:40px}
+  .extra .tels.tres .telefono{--tw:28vw}
+  .f-cierre{flex-direction:column;align-items:flex-start}
+  .siguiente{text-align:left}
+  .f-sec{padding:clamp(48px,8vh,80px) 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
 }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="grano" aria-hidden="true"></div>
 
-<nav><b>Giuliano Filomeni</b><div><a href="#trabajos">Trabajos</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></div></nav>
+<div class="escena" id="escena">
+  <div class="fondo" aria-hidden="true"><span class="port">PORT</span><span class="folio">FOLIO</span></div>
 
-<header class="hero">
- <div>
-  <div class="tag">Desarrollo web con IA · Córdoba, Argentina</div>
-  <h1>Sitios y apps web que los negocios usan de verdad.</h1>
-  <p>Desarrollo proyectos web completos, desde la idea hasta la publicación, usando inteligencia artificial como parte central de mi proceso. Eso me permite entregar rápido y con buen nivel de terminación.</p>
-  <div class="btns"><a class="btn p" href="#trabajos">Ver trabajos</a><a class="btn" href="#contacto">Contactarme</a></div>
- </div>
- <img class="foto" src="assets/giuliano.jpg" alt="Foto de Giuliano Filomeni">
-</header>
+  <header class="arriba">
+    <a class="pill" href="https://wa.me/5493516655499?text=Hola%20Giuliano%2C%20vi%20tu%20portfolio." target="_blank" rel="noopener">
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 9 9 3M4 3h5v5"/></svg>WhatsApp</a>
+    <a class="logo" href="./" aria-label="Giuliano Filomeni, inicio">GF</a>
+    <button class="pill" id="abrir-contacto" type="button" aria-haspopup="dialog">Contacto
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 3.5h8M2 6h8M2 8.5h8"/></svg></button>
+  </header>
 
-<h2 id="trabajos">Trabajos</h2>
-<section class="grid">
- <a class="card" href="https://giulianofilomeni2-ui.github.io/salgueros/" target="_blank" rel="noopener">
-  <img src="assets/trabajos/salgueros.jpg" alt="Web de Salguero's" loading="lazy">
-  <div><small>Cliente real · Pizzería</small><h3>Salguero's</h3>
-  <p>Carta digital y sistema de pedidos para una pizzería artesanal de Nueva Córdoba: promos armables, productos agotados, repetir pedido y app instalable en el celular.</p>
-  <span>Ver sitio →</span></div>
- </a>
- <a class="card" href="fase/" target="_blank" rel="noopener">
-  <img src="assets/trabajos/fase.jpg" alt="App Fase" loading="lazy">
-  <div><small>Sitio + app · Alto rendimiento en rugby</small><h3>Fase</h3>
-  <p>Dos partes: un sitio público que vende un programa de preparación física para rugby, y un portal privado que el jugador abre cada mañana para seguir su entrenamiento. Instalable en el celular.</p>
-  <span>Ver app →</span></div>
- </a>
- <a class="card" href="carga/" target="_blank" rel="noopener">
-  <img src="assets/trabajos/carga.jpg" alt="App Carga" loading="lazy">
-  <div><small>App web · Entrenamiento con evidencia</small><h3>Carga</h3>
-  <p>Una encuesta corta arma el plan de gimnasio con el peso exacto de cada ejercicio, y los kilos se ajustan solos según cómo te fue. Isla dinámica propia, efecto cristal y plan adaptado al puesto y la temporada de rugby.</p>
-  <span>Ver app →</span></div>
- </a>
- <a class="card" href="starlink/" target="_blank" rel="noopener">
-  <img src="assets/trabajos/starlink.jpg" alt="Landing Starlink" loading="lazy">
-  <div><small>Landing · Internet satelital</small><h3>Starlink</h3>
-  <p>Landing para venta e instalación con escena 3D animada (Three.js): satélites orbitando un globo, y formulario de cotización por zona.</p>
-  <span>Ver sitio →</span></div>
- </a>
- <a class="card" href="nucleo/" target="_blank" rel="noopener">
-  <img src="assets/trabajos/nucleo.jpg" alt="Sitio Núcleo" loading="lazy">
-  <div><small>Rediseño · CrossFit</small><h3>Núcleo</h3>
-  <p>Rediseño completo del sitio de un box de CrossFit, con una barra olímpica animada en la portada y horarios fáciles de consultar.</p>
-  <span>Ver sitio →</span></div>
- </a>
-</section>
+  <h1 class="titulo">Giuliano<br>Filomeni</h1>
+  <div class="meta mono" id="meta" aria-live="polite"><span></span><span></span><span></span><span></span></div>
 
-<h2 id="sobre-mi">Sobre mí</h2>
-<section class="cols">
- <div>
-  <p>Soy de Córdoba y me dedico a construir sitios y aplicaciones web para negocios reales.</p>
-  <p>Trabajo con herramientas de IA para diseñar, programar y publicar, y me ocupo del proyecto completo: entender el negocio, pensar la estructura, escribir los textos y dejarlo funcionando.</p>
-  <p>Hoy busco sumarme a un equipo para seguir creciendo en desarrollo web, automatizaciones e implementación de IA.</p>
- </div>
- <div>
-  <ul class="chips">
-   <li>Claude / Claude Code</li><li>ChatGPT</li><li>HTML y CSS</li><li>JavaScript (inicial)</li>
-   <li>Three.js</li><li>Git y GitHub</li><li>Diseño adaptable</li><li>Apps instalables (PWA)</li>
-   <li>Redacción para ventas</li><li>SEO básico</li>
-  </ul>
- </div>
-</section>
+  <ol class="tira" id="tira" aria-label="Proyectos"></ol>
 
-<footer id="contacto">
- <h2>Contacto</h2>
- <p style="color:var(--soft);margin-bottom:22px">¿Tenés una búsqueda o un proyecto? Escribime.</p>
- <div class="contacto">
-  <a class="btn p" href="mailto:giulianofilomeni2@gmail.com">giulianofilomeni2@gmail.com</a>
-  <a class="btn" href="https://wa.me/5493516655499" target="_blank" rel="noopener">WhatsApp</a>
-  <a class="btn" href="https://www.linkedin.com/in/giuliano-filomeni-4b430224b/" target="_blank" rel="noopener">LinkedIn</a>
-  <a class="btn" href="https://github.com/giulianofilomeni2-ui" target="_blank" rel="noopener">GitHub</a>
- </div>
- <p class="fin">© 2026 Giuliano Filomeni</p>
-</footer>
-
+  <div class="contador mono" aria-hidden="true"><span id="c-act">01</span><i><b id="c-barra"></b></i><span id="c-tot">07</span></div>
+  <p class="pista mono" id="pista">← → para recorrer · Tocá un proyecto</p>
 </div>
+
+<noscript>
+  <ul style="position:relative;z-index:70;padding:120px 20px;list-style:none;font-size:22px">
+    <li><a href="https://giulianofilomeni2-ui.github.io/salgueros/">Salguero's</a></li>
+    <li><a href="serendipia/">Serendipia</a></li><li><a href="casa-nacar/">Casa Nácar</a></li>
+    <li><a href="fase/">FASE</a></li><li><a href="carga/">Carga</a></li>
+    <li><a href="starlink/">Starlink</a></li><li><a href="nucleo/">Núcleo</a></li>
+  </ul>
+</noscript>
+
+<div class="ficha" id="ficha" role="dialog" aria-modal="true" aria-labelledby="f-nombre" hidden></div>
+
+<div class="capa" id="contacto" role="dialog" aria-modal="true" aria-label="Contacto" hidden>
+  <div class="caja">
+    <div class="fila"><span class="mono">Contacto · Córdoba, Argentina</span><button class="pill" type="button" data-cerrar>Cerrar ✕</button></div>
+    <a class="canal" href="https://wa.me/5493516655499?text=Hola%20Giuliano%2C%20vi%20tu%20portfolio." target="_blank" rel="noopener">WhatsApp <small>+54 351 665 5499</small></a>
+    <a class="canal" href="mailto:giulianofilomeni2@gmail.com">Mail <small>giulianofilomeni2@gmail.com</small></a>
+    <a class="canal" href="https://www.linkedin.com/in/giuliano-filomeni-4b430224b/" target="_blank" rel="noopener">LinkedIn <small>Giuliano Filomeni</small></a>
+    <a class="canal" href="https://github.com/giulianofilomeni2-ui" target="_blank" rel="noopener">GitHub <small>giulianofilomeni2-ui</small></a>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------- íconos (para "Qué tiene") ----------
+  var I = {
+    chat: '<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 20l1.1-5.4A8.5 8.5 0 1 1 21 11.5Z"/>',
+    tag: '<path d="M3 12V4h8l10 10-8 8L3 12Z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+    instalar: '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7m-3-3 3 3 3-3"/>',
+    caja: '<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>',
+    calendario: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    estrella: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z"/>',
+    galeria: '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
+    paleta: '<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/>',
+    capas: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>',
+    sinsenal: '<path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/><path d="M3 3l18 18"/>',
+    reloj: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    grafico: '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
+    pesa: '<path d="M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8"/>',
+    equipo: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
+    isla: '<rect x="2.5" y="8.5" width="19" height="7" rx="3.5"/><circle cx="17.5" cy="12" r="1.2"/>',
+    cubo: '<path d="m12 2 9 5v10l-9 5-9-5V7l9-5Z"/><path d="m3 7 9 5 9-5M12 12v10"/>',
+    pin: '<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/>',
+    lista: '<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',
+    pregunta: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14"/><circle cx="12" cy="17" r=".8"/>',
+    trofeo: '<path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6"/>',
+    ticket: '<path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4V7Z"/><path d="M14 8v8"/>'
+  };
+  function ico(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[n] + '</svg>'; }
+
+  // ---------- proyectos ----------
+  // d / m: capturas de compu y de celu en assets/portfolio. vivo: lo que se abre adentro del celu.
+  var A = 'assets/portfolio/';
+  var P = [
+    { id: 'salgueros', n: "Salguero's", rubro: 'Pizzería', lugar: 'Nueva Córdoba', estado: ['En funcionamiento', 'verde'],
+      bg: '#a51b1d', url: 'https://giulianofilomeni2-ui.github.io/salgueros/', vivo: 'https://giulianofilomeni2-ui.github.io/salgueros/',
+      d: 'salgueros-d', m: 'salgueros-m',
+      frase: 'La carta y los pedidos de una pizzería que ya está vendiendo.',
+      pasos: ['Los pedidos llegaban por WhatsApp en varios mensajes sueltos: sabores, cantidad, dirección y forma de pago.',
+              'Que el cliente arme todo en la página, como en una app de delivery, y mande un solo mensaje.',
+              'El pedido llega completo y numerado, listo para preparar. El cliente vuelve y repite el último con un toque.'],
+      celu: 'Casi todos piden desde el celular, así que la página se usa como una app: se instala en la pantalla de inicio y guarda el pedido aunque la cierres.',
+      tiene: [['chat', 'Pedido por WhatsApp'], ['tag', 'Promos armables'], ['instalar', 'Se instala en el celu'], ['caja', 'Stock y ventas']],
+      extra: { t: 'La app de stock y ventas', x: 'Para vender puerta a puerta: cuatro botones de sabor, efectivo o transferencia, y el stock se descuenta solo. La usan los dos socios desde el celular.', m: ['control-m'] } },
+    { id: 'serendipia', n: 'Serendipia', rubro: 'Chalets de montaña', lugar: 'La Cumbre', estado: ['Muestra', ''],
+      bg: '#2b4634', url: 'serendipia/?huesped', vivo: 'serendipia/?huesped',
+      d: 'serendipia-d', m: 'serendipia-m',
+      frase: 'Una página propia para que las reservas lleguen directo, sin comisión de por medio.',
+      pasos: ['El complejo vivía de Google Maps y de las plataformas, que se quedan con una parte de cada noche.',
+              'Fotos grandes, opiniones reales y una consulta donde el huésped elige las fechas y la página le cuenta las noches.',
+              'La consulta le llega a la dueña lista por WhatsApp. Con pocas noches reservadas directo, la página se paga.'],
+      celu: 'El huésped elige las fechas y cuántos son, y la página le arma el mensaje. Las opiniones se ven como en Google Maps, así se nota que son reales.',
+      tiene: [['calendario', 'Consulta de fechas'], ['chat', 'Reserva por WhatsApp'], ['estrella', 'Opiniones de Google'], ['galeria', 'Galería de fotos']] },
+    { id: 'casa-nacar', n: 'Casa Nácar', rubro: 'Estudio de estilistas', lugar: 'Nueva Córdoba', estado: ['Proyecto conceptual', ''],
+      bg: '#ad5a55', sombra: 'rgba(60,10,10,.22)', url: 'casa-nacar/', vivo: 'casa-nacar/',
+      d: 'nacar-d', m: 'nacar-m',
+      frase: 'Un turnero y una guía de color para una peluquería.',
+      pasos: ['El turno se arregla en diez mensajes de ida y vuelta, y quien quiere cambiar el color no sabe qué técnica pedir.',
+              'Que la página arme el pedido: servicio, estilista y día, más una guía que sugiere la técnica según el cambio que se busca.',
+              'El mensaje llega al salón completo y listo para confirmar, y la guía responde la pregunta que más se repite.'],
+      celu: 'La clienta arma el turno en un minuto, con el pulgar. Elige, confirma y el pedido sale por WhatsApp.',
+      tiene: [['calendario', 'Turnero'], ['paleta', 'Guía de color'], ['capas', 'Scroll con parallax'], ['chat', 'Turnos por WhatsApp']] },
+    { id: 'fase', n: 'FASE', rubro: 'Preparación física para rugby', lugar: 'Web y app', estado: ['En desarrollo', 'ambar'],
+      bg: '#1d1a1f', sombra: 'rgba(255,255,255,.06)', url: 'fase/', vivo: 'fase/',
+      d: 'fase-d', m: 'fase-m',
+      frase: 'La web que vende el plan y el portal que el jugador abre cada mañana.',
+      nota: 'FASE y Carga se van a unir. La web de FASE vende el plan y <a href="#carga" data-ir="carga">Carga</a> va a ser la app con la que el jugador entrena.',
+      pasos: ['El jugador amateur labura de lunes a viernes y entrena dos noches en el club. La rutina en PDF se pierde en el grupo.',
+              'Separar la venta del uso: la web convence con el idioma de la cancha y el portal se instala como una app.',
+              'El plan vive en el celular del jugador, con la sesión del día, la ingesta y la carga antes del partido.'],
+      celu: 'La web se recorre bien en el celu y lleva directo al portal, que abre en el gimnasio aunque no haya señal.',
+      tiene: [['instalar', 'App instalable'], ['sinsenal', 'Funciona sin señal'], ['reloj', 'Sesión del día'], ['grafico', 'Carga semanal']],
+      extra: { t: 'El portal del jugador', x: 'Se instala como una app: pantalla de arranque, barra de pestañas abajo y la sesión de cada día.', m: ['fase-app-m'], link: ['fase/app/', 'Abrir el portal'] } },
+    { id: 'carga', n: 'Carga', rubro: 'App de entrenamiento', lugar: 'App web', estado: ['En desarrollo', 'ambar'],
+      bg: '#2a49a8', url: 'carga/', vivo: 'carga/',
+      d: 'carga-d', m: 'carga-home-m',
+      frase: 'Te dice cuántos kilos poner en cada ejercicio.',
+      nota: 'Va a ser la app de <a href="#fase" data-ir="fase">FASE</a>: la web vende el plan y Carga calcula los kilos de cada sesión.',
+      pasos: ['La mayoría entrena con una rutina genérica y no sabe cuánto peso poner. Levanta de menos o se lesiona.',
+              'Preguntar poco y calcular mucho: una encuesta corta arma el plan con el peso exacto de cada ejercicio.',
+              'Después de cada sesión los kilos se ajustan solos, según si te resultó fácil, bien o te costó.'],
+      celu: 'Está hecha para el celular: la isla de arriba muestra el descanso y el próximo ejercicio mientras entrenás.',
+      tiene: [['pesa', 'Pesos calculados'], ['equipo', 'Plan por puesto de rugby'], ['isla', 'Isla dinámica'], ['grafico', 'Progreso']],
+      extra: { t: 'Del entreno al progreso', x: 'El entreno con el descanso corriendo y la evolución de cada levantamiento, semana a semana.', m: ['carga-workout-m', 'carga-progress-m'] } },
+    { id: 'starlink', n: 'Starlink', rubro: 'Internet satelital', lugar: 'Venta e instalación', estado: ['Proyecto conceptual', ''],
+      bg: '#251c5e', url: 'starlink/', vivo: 'starlink/',
+      d: 'starlink-d', m: 'starlink-m',
+      frase: 'Una escena 3D para explicar un servicio que no se ve.',
+      pasos: ['Un servicio técnico que se contrata sin verlo: nadie sabe qué recibe ni si anda donde vive.',
+              'Poner el producto en escena: satélites orbitando un globo de puntos, programados en Three.js.',
+              'Explica la tecnología sin tecnicismos y lleva a un formulario de cotización por zona.'],
+      celu: 'En el celu la escena se aliviana y lo importante queda arriba: qué es, cuánto tarda y pedir la instalación.',
+      tiene: [['cubo', '3D con Three.js'], ['pin', 'Cotización por zona'], ['lista', 'Planes'], ['pregunta', 'Preguntas frecuentes']] },
+    { id: 'nucleo', n: 'Núcleo', rubro: 'Box de CrossFit', lugar: 'Rediseño', estado: ['Proyecto conceptual', ''],
+      bg: '#c24a17', sombra: 'rgba(60,15,0,.24)', url: 'nucleo/', vivo: 'nucleo/',
+      d: 'nucleo-d', m: 'nucleo-m',
+      frase: 'Un box de CrossFit donde la web te deja cargar la barra.',
+      pasos: ['El sitio anterior hablaba como cualquier cadena de gimnasios. Nada mostraba que ahí se levanta en serio.',
+              'Darle al visitante algo para hacer: una barra olímpica que se carga con discos y guarda los récords.',
+              'Un motivo para volver, no solo para mirar. Los horarios y la clase de prueba quedan siempre a mano.'],
+      celu: 'La barra se carga tocando los discos, y los récords quedan guardados en el celular de cada uno.',
+      tiene: [['pesa', 'Barra interactiva'], ['trofeo', 'Récords personales'], ['reloj', 'Horarios'], ['ticket', 'Clase de prueba']] }
+  ];
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var esc = $('#escena'), tira = $('#tira'), meta = $('#meta'), ficha = $('#ficha');
+  var conHover = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var celuAncho = matchMedia('(max-width:760px)');
+  var act = 0, fichaAbierta = -1, ultimoFoco = null, empujado = false;
+  function dos(n) { return String(n).padStart(2, '0'); }
+  document.documentElement.style.setProperty('--n', P.length);
+  $('#c-tot').textContent = dos(P.length);
+  if (!conHover || celuAncho.matches) $('#pista').textContent = 'Deslizá · Tocá un proyecto';
+
+  // ---------- la tira ----------
+  tira.innerHTML = P.map(function (p, i) {
+    return '<li><button class="carta" type="button" data-i="' + i + '" aria-label="Ver ' + p.n + '">' +
+      '<img class="d" src="' + A + p.d + '.webp" alt="" width="1200" height="750"' + (i > 3 ? ' loading="lazy"' : '') + '>' +
+      '<img class="m" src="' + A + p.m + '.webp" alt="" width="480" height="1039"' + (i > 1 ? ' loading="lazy"' : '') + '>' +
+      '<span class="pill abrir">Ver proyecto ↗</span></button></li>';
+  }).join('');
+  var cartas = tira.querySelectorAll('.carta');
+
+  function pintarColor(p) {
+    document.body.style.backgroundColor = p.bg;
+    document.documentElement.style.setProperty('--bg', p.bg);
+    document.documentElement.style.setProperty('--sombra', p.sombra || 'rgba(0,0,0,.24)');
+    $('meta[name="theme-color"]').setAttribute('content', p.bg);
+  }
+
+  function activar(i, centrar) {
+    i = (i + P.length) % P.length;
+    if (i === act && meta.dataset.listo) return;
+    act = i;
+    var p = P[i];
+    cartas.forEach(function (c, k) { c.classList.toggle('activa', k === i); });
+    pintarColor(p);
+    var s = meta.children;
+    s[0].innerHTML = '<b style="font-weight:500">' + dos(i + 1) + ' — ' + p.n + '</b>';
+    s[1].textContent = p.rubro;
+    s[2].textContent = p.lugar;
+    s[3].innerHTML = '<i class="punto ' + p.estado[1] + '"></i>' + p.estado[0];
+    meta.classList.remove('cambia'); void meta.offsetWidth; meta.classList.add('cambia');
+    meta.dataset.listo = '1';
+    $('#c-act').textContent = dos(i + 1);
+    $('#c-barra').style.left = (i / P.length * 100) + '%';
+    if (centrar && celuAncho.matches) cartas[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }
+
+  tira.addEventListener('click', function (e) {
+    var c = e.target.closest('.carta'); if (!c) return;
+    var i = +c.dataset.i; activar(i, true); abrir(i, true);
+  });
+  if (conHover) tira.addEventListener('mouseover', function (e) {
+    var c = e.target.closest('.carta'); if (c) activar(+c.dataset.i);
+  });
+  tira.addEventListener('focusin', function (e) {
+    var c = e.target.closest('.carta'); if (c) activar(+c.dataset.i);
+  });
+
+  // En el celu, la activa es la que queda en el medio al deslizar
+  var rafScroll = 0;
+  tira.addEventListener('scroll', function () {
+    if (!celuAncho.matches || rafScroll) return;
+    rafScroll = requestAnimationFrame(function () {
+      rafScroll = 0;
+      var mitad = innerWidth / 2, mejor = 0, dist = 1e9;
+      cartas.forEach(function (c, k) { var r = c.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mitad); if (d < dist) { dist = d; mejor = k; } });
+      activar(mejor);
+    });
+  }, { passive: true });
+
+  // Rueda del mouse y flechas en la compu
+  var bloqueo = 0, acum = 0;
+  addEventListener('wheel', function (e) {
+    if (fichaAbierta >= 0 || !$('#contacto').hidden || celuAncho.matches) return;
+    acum += Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    var ahora = Date.now();
+    if (ahora < bloqueo || Math.abs(acum) < 40) return;
+    activar(act + (acum > 0 ? 1 : -1)); acum = 0; bloqueo = ahora + 420;
+  }, { passive: true });
+  addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { if (!$('#contacto').hidden) cerrarContacto(); else if (fichaAbierta >= 0) volver(); return; }
+    if (fichaAbierta >= 0 || !$('#contacto').hidden) return;
+    if (e.key === 'ArrowRight') activar(act + 1, true);
+    else if (e.key === 'ArrowLeft') activar(act - 1, true);
+    else if (e.key === 'Enter' && document.activeElement === document.body) abrir(act, true);
+  });
+
+  // ---------- la ficha de cada proyecto ----------
+  function telefono(img, alt) {
+    return '<div class="telefono"><i class="lado l1"></i><i class="lado l2"></i><i class="lado l3"></i><div class="pantalla">' +
+      '<div class="estado-bar"><span>9:41</span><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 20h3v-4H2v4Zm5 0h3v-7H7v7Zm5 0h3V9h-3v11Zm5 0h3V4h-3v16Z"/></svg>' +
+      '<svg viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="1.5" width="22" height="11" rx="3"/><rect x="3" y="3.5" width="16" height="7" rx="1.5" fill="currentColor" stroke="none"/><path d="M25.5 5.5v3"/></svg></span></div>' +
+      '<div class="contenido"><img src="' + A + img + '.webp" alt="' + alt + '" width="480" height="1039"></div></div></div>';
+  }
+
+  function plantilla(p, i) {
+    var sig = P[(i + 1) % P.length];
+    var ext = p.extra ? '<section class="f-sec"><div class="extra"><div><p class="etiqueta mono">Además</p><h3>' + p.extra.t + '</h3><p class="texto">' + p.extra.x + '</p>' +
+      (p.extra.link ? '<div class="botones" style="margin-top:28px"><a class="boton borde" href="' + p.extra.link[0] + '" target="_blank" rel="noopener">' + p.extra.link[1] + ' ↗</a></div>' : '') +
+      '</div><div class="tels' + (p.extra.m.length > 2 ? ' tres' : '') + '">' + p.extra.m.map(function (m) { return telefono(m, ''); }).join('') + '</div></div></section>' : '';
+    return '' +
+      '<div class="f-barra"><button class="pill" type="button" data-volver>← Volver</button><span class="mono">' + dos(i + 1) + ' / ' + dos(P.length) + '</span>' +
+        '<a class="pill" href="' + p.url + '" target="_blank" rel="noopener">Ver sitio ↗</a></div>' +
+      '<div class="f-env">' +
+        '<section class="f-portada">' +
+          '<div class="f-meta mono"><span>' + p.rubro + '</span><span>' + p.lugar + '</span><span>2026</span><span><i class="punto ' + p.estado[1] + '"></i>' + p.estado[0] + '</span></div>' +
+          '<h2 class="f-nombre" id="f-nombre">' + p.n + '</h2>' +
+          '<p class="f-frase">' + p.frase + '</p>' +
+          (p.nota ? '<div class="f-nota"><i class="punto ambar"></i><p><b>En desarrollo.</b> ' + p.nota + '</p></div>' : '') +
+          '<div class="forma"><div class="compu"><div class="barrita"><i></i><i></i><i></i></div><img src="' + A + p.d + '.webp" alt="' + p.n + ' en la compu" width="1200" height="750"></div>' +
+            telefono(p.m, p.n + ' en el celular') + '</div>' +
+        '</section>' +
+        '<section class="f-sec"><p class="etiqueta mono">Cómo funciona</p><h3>Del problema a la página</h3><ol class="pasos">' +
+          ['El problema', 'La idea', 'Qué resuelve'].map(function (t, k) { return '<li><span class="circulo">' + dos(k + 1) + '</span><span class="mono">' + t + '</span><p>' + p.pasos[k] + '</p></li>'; }).join('') +
+        '</ol></section>' +
+        '<section class="f-sec"><div class="f-celu"><div class="celu-col" id="celu-vivo">' + telefono(p.m, p.n + ' en el celular') +
+          '<button class="probar" type="button" data-probar><svg viewBox="0 0 14 14" fill="currentColor"><path d="M3 1.5v11l9-5.5-9-5.5Z"/></svg>Probalo acá</button></div>' +
+          '<div><p class="etiqueta mono">En el celu</p><h3>Así se ve en el celular</h3><p class="texto">' + p.celu + '</p>' +
+          '<ul class="tiene">' + p.tiene.map(function (t) { return '<li>' + ico(t[0]) + '<span>' + t[1] + '</span></li>'; }).join('') + '</ul></div></div></section>' +
+        ext +
+        '<section class="f-cierre"><div class="botones"><a class="boton" href="' + p.url + '" target="_blank" rel="noopener">Abrir el sitio ↗</a>' +
+          '<a class="boton borde" href="https://wa.me/5493516655499?text=' + encodeURIComponent('Hola Giuliano, vi ' + p.n + ' en tu portfolio.') + '" target="_blank" rel="noopener">Escribime</a></div>' +
+          '<button class="siguiente" type="button" data-ir="' + sig.id + '"><span class="mono">Siguiente proyecto</span><b>' + sig.n + ' →</b></button></section>' +
+      '</div>';
+  }
+
+  function abrir(i, empujar) {
+    var p = P[i];
+    if (fichaAbierta < 0) ultimoFoco = document.activeElement;
+    fichaAbierta = i;
+    activar(i);
+    ficha.innerHTML = plantilla(p, i);
+    ficha.hidden = false;
+    ficha.scrollTop = 0;
+    requestAnimationFrame(function () { ficha.classList.add('abierta'); });
+    document.title = p.n + ' · Giuliano Filomeni';
+    if (empujar) { history.pushState({ p: p.id }, '', '#' + p.id); empujado = true; }
+    var b = $('[data-volver]', ficha); if (b) b.focus({ preventScroll: true });
+  }
+  function cerrar() {
+    if (fichaAbierta < 0) return;
+    fichaAbierta = -1; empujado = false;
+    ficha.classList.remove('abierta');
+    document.title = 'Giuliano Filomeni · Portfolio';
+    setTimeout(function () { if (fichaAbierta < 0) { ficha.hidden = true; ficha.innerHTML = ''; } }, 450);
+    if (ultimoFoco && ultimoFoco.focus) ultimoFoco.focus({ preventScroll: true });
+  }
+  function volver() {
+    if (empujado) history.back();
+    else { history.replaceState(null, '', location.pathname + location.search); cerrar(); }
+  }
+
+  ficha.addEventListener('click', function (e) {
+    if (e.target.closest('[data-volver]')) { volver(); return; }
+    var ir = e.target.closest('[data-ir]');
+    if (ir) {
+      e.preventDefault();
+      var k = P.findIndex(function (p) { return p.id === ir.dataset.ir; });
+      if (k >= 0) { history.replaceState({ p: P[k].id }, '', '#' + P[k].id); abrir(k, false); activar(k, true); }
+      return;
+    }
+    var pr = e.target.closest('[data-probar]');
+    if (pr) {
+      var cont = $('#celu-vivo .contenido', ficha);
+      if (pr.dataset.vivo) {
+        cont.innerHTML = '<img src="' + A + P[fichaAbierta].m + '.webp" alt="" width="480" height="1039">';
+        pr.innerHTML = pr.dataset.txt; delete pr.dataset.vivo;
+      } else {
+        pr.dataset.txt = pr.innerHTML;
+        cont.innerHTML = '<iframe src="' + P[fichaAbierta].vivo + '" title="' + P[fichaAbierta].n + ' funcionando"></iframe>';
+        // Sin barra de scroll adentro del celu (se puede porque las demos son del mismo sitio)
+        $('iframe', cont).addEventListener('load', function () {
+          try { var st = this.contentDocument.createElement('style'); st.textContent = 'html{scrollbar-width:none}::-webkit-scrollbar{display:none}'; this.contentDocument.head.appendChild(st); } catch (er) {}
+        });
+        escalar();
+        pr.innerHTML = 'Volver a la captura'; pr.dataset.vivo = '1';
+      }
+    }
+  });
+  function escalar() {
+    var f = $('#celu-vivo iframe', ficha); if (!f) return;
+    f.style.transform = 'scale(' + (f.parentNode.clientWidth / 390) + ')';
+  }
+  addEventListener('resize', escalar);
+
+  addEventListener('popstate', function () {
+    var id = location.hash.slice(1), k = P.findIndex(function (p) { return p.id === id; });
+    if (k >= 0) abrir(k, false); else cerrar();
+  });
+
+  // ---------- contacto ----------
+  var capa = $('#contacto');
+  function abrirContacto() { capa.hidden = false; requestAnimationFrame(function () { capa.classList.add('abierta'); }); $('[data-cerrar]', capa).focus(); }
+  function cerrarContacto() { capa.classList.remove('abierta'); setTimeout(function () { capa.hidden = true; }, 250); $('#abrir-contacto').focus(); }
+  $('#abrir-contacto').addEventListener('click', abrirContacto);
+  capa.addEventListener('click', function (e) { if (e.target === capa || e.target.closest('[data-cerrar]')) cerrarContacto(); });
+
+  // ---------- arranque ----------
+  var inicial = P.findIndex(function (p) { return p.id === location.hash.slice(1); });
+  activar(inicial >= 0 ? inicial : 0);
+  if (celuAncho.matches) requestAnimationFrame(function () { cartas[act].scrollIntoView({ inline: 'center', block: 'nearest' }); });
+  if (inicial >= 0) { history.replaceState({ p: P[inicial].id }, '', '#' + P[inicial].id); abrir(inicial, false); }
+})();
+</script>
 </body>
 </html>
