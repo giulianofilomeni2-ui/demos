@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ES/FP6/M6kRBMx8bfp9TvrHH4aXFzs2rG9fpIrslZzU=' 'sha256-WnqRvw/CoaN6DlqzoudRBdd33KO4SBWlkK0iFGhTknw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self' https://giulianofilomeni2-ui.github.io; media-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Giuliano Filomeni · Portfolio</title>
 <meta name="description" content="Portfolio de Giuliano Filomeni: sitios y apps web para negocios. Córdoba, Argentina.">
@@ -23,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.186.1/+esm" crossorigin>
+<link rel="modulepreload" href="assets/vendor/three-0.186.1.module.js">
 <script>
 /* Antes de pintar: si hay movimiento y no es un link directo a un proyecto, la pantalla de carga tapa todo desde el primer cuadro.
    Si a los 12 s el JS no arrancó (se cortó algo), se saca sola; si arrancó, el JS cancela ese seguro y la entrada espera el click. */
@@ -533,9 +535,9 @@ html.cursor-propio,html.cursor-propio *{cursor:none!important}
 <div class="cursor" id="cursor" aria-hidden="true"><i class="c-aro"><span></span></i><i class="c-punto"></i></div>
 <div class="grilla" id="grilla" aria-hidden="true"><div class="g-cols"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="g-h"><span>Eje del lienzo · 50 vh</span></div><p class="g-etq">Grilla · 12 columnas · Ctrl+G para cerrar</p></div>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrambleTextPlugin.min.js"></script>
+<script src="assets/vendor/gsap-3.15.0.min.js"></script>
+<script src="assets/vendor/SplitText-3.15.0.min.js"></script>
+<script src="assets/vendor/ScrambleTextPlugin-3.15.0.min.js"></script>
 <script>
 (function () {
   'use strict';
@@ -1622,42 +1624,64 @@ html.cursor-propio,html.cursor-propio *{cursor:none!important}
     'uniform float uPot;',
     'uniform float uT;',
     'uniform float uFlash;',
+    'uniform vec4 uCaja;',   // dónde hay letras (con su bisel), en uv: fuera de esa caja la pared es plana
     'varying vec2 vUv;',
-    'float alto(vec2 q) { vec3 m = texture2D(uM, q).rgb; return smoothstep(.06, .94, m.g) * .88 + m.b * .12; }',
+    'float alto(vec2 q) { vec3 m = TX(uM, q).rgb; return smoothstep(.06, .94, m.g) * .88 + m.b * .12; }',
+    'bool dentro(vec2 q) { return all(greaterThanEqual(q, uCaja.xy)) && all(lessThanEqual(q, uCaja.zw)); }',
+    // ¿el segmento a-b pasa por la caja de las letras? (si no, ni la sombra ni los haces necesitan muestrear)
+    'bool cruza(vec2 a, vec2 b) {',
+    '  vec2 d = b - a; d = mix(d, vec2(1e-5), step(abs(d), vec2(1e-5)));',
+    '  vec2 t0 = (uCaja.xy - a) / d, t1 = (uCaja.zw - a) / d;',
+    '  vec2 lo = min(t0, t1), hi = max(t0, t1);',
+    '  float en = max(max(lo.x, lo.y), 0.), sa = min(min(hi.x, hi.y), 1.);',
+    '  return sa >= en;',
+    '}',
     'float h21(vec2 q) { q = fract(q * vec2(123.34, 456.21)); q += dot(q, q + 45.32); return fract(q.x * q.y); }',
     'float ruido(vec2 q) { vec2 i = floor(q), f = fract(q); f = f * f * (3. - 2. * f);',
     '  return mix(mix(h21(i), h21(i + vec2(1., 0.)), f.x), mix(h21(i + vec2(0., 1.)), h21(i + vec2(1., 1.)), f.x), f.y); }',
     'void main() {',
     '  float asp = uRes.x / uRes.y;',
     '  vec2 uv = vUv;',
-    '  float h = alto(uv);',
-    '  vec2 ex = vec2(uTx.x * 2., 0.), ey = vec2(0., uTx.y * 2.);',
-    '  vec3 N = normalize(vec3(-(alto(uv + ex) - alto(uv - ex)) * 5., -(alto(uv + ey) - alto(uv - ey)) * 5., 1.));',
+    '  float h = 0.; vec3 N = vec3(0., 0., 1.); vec3 m0 = vec3(0.);',
+    '  if (dentro(uv)) {',
+    '    m0 = TX(uM, uv).rgb; h = smoothstep(.06, .94, m0.g) * .88 + m0.b * .12;',
+    '    vec2 ex = vec2(uTx.x * 2., 0.), ey = vec2(0., uTx.y * 2.);',
+    '    N = normalize(vec3(-(alto(uv + ex) - alto(uv - ex)) * 5., -(alto(uv + ey) - alto(uv - ey)) * 5., 1.));',
+    '  }',
     '  vec3 P = vec3((uv.x - .5) * asp, uv.y - .5, h * .05);',
     '  vec3 L = vec3((uL.x - .5) * asp, uL.y - .5, uL.z);',
     '  vec3 D = L - P; float dist = length(D); vec3 Ld = D / dist;',
     '  float dif = pow(max(dot(N, Ld), 0.), 1.35);',
     '  float att = uPot / (1. + 4.5 * dist * dist);',
     '  float esp = pow(max(dot(N, normalize(Ld + vec3(0., 0., 1.))), 0.), 64.) * .95;',
-    // sombra corta de las letras sobre la pared
-    '  float som = 1.;',
-    '  for (int i = 1; i <= 10; i++) {',
-    '    vec3 Q = P + D * (float(i) * .018);',
-    '    if (alto(vec2(Q.x / asp + .5, Q.y + .5)) * .05 > Q.z + .002) som -= .07;',
+    // sombra corta de las letras sobre la pared: cada muestra suma de a poco (smoothstep) y arranca corrida
+    // un poco distinto en cada píxel (ruido entrelazado), así no se ven copias escalonadas del nombre sino una penumbra continua
+    '  float j = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715))));',
+    '  float oc = 0.;',
+    '  if (cruza(uv, uv + vec2(D.x / asp, D.y) * .192)) {',
+    '    for (int i = 0; i < 12; i++) {',
+    '      float t = (float(i) + .5 + j) * .0158;',
+    '      vec3 Q = P + D * t;',
+    '      float dh = alto(vec2(Q.x / asp + .5, Q.y + .5)) * .05 - Q.z;',
+    '      oc += smoothstep(.0012, .0065, dh) * (1. - t * 2.6);',
+    '    }',
     '  }',
-    '  som = clamp(som, .15, 1.);',
-    '  float letra = texture2D(uM, uv).g;',
+    '  float som = 1. - clamp(oc * .068, 0., .72);',
+    '  float letra = m0.g;',
     '  vec3 tinte = vec3(1., .975, .94);',
-    '  float ao = mix(1. - texture2D(uM, uv).b * .4, 1., letra);',
+    '  float ao = mix(1. - m0.b * .4, 1., letra);',
     '  vec3 col = tinte * (mix(.14, .3, letra) * (.025 + dif * att * som) * ao + esp * att * som);',
     // haces de luz en el aire, desde cada punto hacia la luz, cortados por las letras
-    '  vec2 lu = uL.xy; float ray = 0.; float w = 1.;',
-    '  for (int i = 0; i < 18; i++) {',
-    '    vec2 q = mix(uv, lu, float(i) / 18.);',
-    '    ray += (1. - texture2D(uM, q).g * .85) * w;',
-    '    w *= .945;',
+    '  vec2 lu = uL.xy; float ray = 7.848; float w = 1.;',   // sin letras en el camino: la suma de los pesos (1 - .9186^12) / .0814
+    '  if (cruza(uv, lu)) {',
+    '    ray = 0.;',
+    '    for (int i = 0; i < 12; i++) {',
+    '      vec2 q = mix(uv, lu, (float(i) + j) / 12.);',
+    '      ray += (1. - TX(uM, q).g * .85) * w;',
+    '      w *= .9186;',
+    '    }',
     '  }',
-    '  ray = max(ray, 0.) / 18.;',
+    '  ray = max(ray, 0.) / 12.;',
     '  float d2 = length((uv - lu) * vec2(asp, 1.));',
     '  float niebla = .55 + .45 * ruido(uv * vec2(asp, 1.) * 3. + vec2(uT * .05, uT * .03));',
     '  col += tinte * ray * exp(-d2 * 1.6) * .48 * uPot * niebla;',
@@ -1676,7 +1700,10 @@ html.cursor-propio,html.cursor-propio *{cursor:none!important}
     var gl = cv.getContext('webgl', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' });
     if (!gl) return null;
     function sh(tipo, src) { var s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; }
-    var vs = sh(gl.VERTEX_SHADER, LUZ_VS), fs = sh(gl.FRAGMENT_SHADER, LUZ_FS);
+    // con texture2DLod el compilador puede saltear de verdad los muestreos fuera de las letras (con texture2D los hace igual)
+    var lod = gl.getExtension('EXT_shader_texture_lod');
+    var cabeza = lod ? ['#extension GL_EXT_shader_texture_lod : enable', '#define TX(s, q) texture2DLodEXT(s, q, 0.)'] : ['#define TX(s, q) texture2D(s, q)'];
+    var vs = sh(gl.VERTEX_SHADER, LUZ_VS), fs = sh(gl.FRAGMENT_SHADER, cabeza.join('\n') + '\n' + LUZ_FS);
     if (!vs || !fs) return null;
     var pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
@@ -1684,7 +1711,7 @@ html.cursor-propio,html.cursor-propio *{cursor:none!important}
     var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     var ap = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
-    var U = {}; ['uM', 'uRes', 'uTx', 'uL', 'uPot', 'uT', 'uFlash'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+    var U = {}; ['uM', 'uRes', 'uTx', 'uL', 'uPot', 'uT', 'uFlash', 'uCaja'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
     var tex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
@@ -1692,8 +1719,10 @@ html.cursor-propio,html.cursor-propio *{cursor:none!important}
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.uniform1i(U.uM, 0);
 
-    // Se dibuja a menos resolución que la pantalla (la luz es suave): rinde en placas de video chicas
-    function escala() { var px = innerWidth * innerHeight; return Math.min(1, Math.sqrt(620000 / px)) * Math.min(1.25, window.devicePixelRatio || 1); }
+    // Resolución: hasta 820 mil píxeles (un 33 % más que antes; la luz y las sombras son suaves, no necesitan más).
+    // Si la placa no llega a ~50 cuadros, se baja una sola vez (calidad) y se rearma la máscara.
+    var calidad = 1;
+    function escala() { var px = innerWidth * innerHeight; return calidad * Math.min(Math.min(1.25, window.devicePixelRatio || 1), Math.sqrt(820000 / px)); }
     function lienzo2d(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
     function armarMascara() {
       var s = escala(), W = Math.max(2, Math.round(innerWidth * s)), Hh = Math.max(2, Math.round(innerHeight * s));
@@ -1740,14 +1769,18 @@ html.cursor-propio,html.cursor-propio *{cursor:none!important}
       var nG = desenfoque(cNom, fs * .022), nB = desenfoque(cNom, fs * .1);
       var pG = desenfoque(cPor, fp * .07), pB = desenfoque(cPor, fp * .3);
       var base = lienzo2d(W, Hh), b = base.getContext('2d'), img = b.createImageData(W, Hh), d = img.data;
+      var x0 = W, x1 = -1, y0c = Hh, y1c = -1;   // la caja donde hay algo de letra (para que el shader no muestree la pared vacía)
       for (var n = 0; n < d.length; n += 4) {
         d[n] = Math.max(nR[n], pR[n]); d[n + 1] = Math.max(nG[n], pG[n]); d[n + 2] = Math.max(nB[n], pB[n] * .7); d[n + 3] = 255;
+        if (d[n + 1] || d[n + 2]) { var px = (n >> 2) % W, py = (n >> 2) / W | 0; if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0c) y0c = py; if (py > y1c) y1c = py; }
       }
       b.putImageData(img, 0, 0);
       gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, base);
       gl.viewport(0, 0, W, Hh);
       gl.uniform2f(U.uRes, W, Hh); gl.uniform2f(U.uTx, 1 / W, 1 / Hh);
+      if (x1 < 0) gl.uniform4f(U.uCaja, 2, 2, -2, -2);   // nada dibujado: caja vacía
+      else gl.uniform4f(U.uCaja, (x0 - 3) / W, 1 - (y1c + 4) / Hh, (x1 + 4) / W, 1 - (y0c - 3) / Hh);   // la textura va dada vuelta en y
     }
     armarMascara();
     var rz = 0;
@@ -1757,9 +1790,17 @@ html.cursor-propio,html.cursor-propio *{cursor:none!important}
     var e = { x: .08, y: .6, tx: .08, ty: .6, pot: .15, tpot: .3, flash: 0, listo: false, prog: 0, vivo: true, raf: 0, t0: performance.now(), mouse: false };
     function mover(ev) { if (!e.listo) return; e.mouse = true; e.tx = ev.clientX / innerWidth; e.ty = 1 - ev.clientY / innerHeight; }
     addEventListener('pointermove', mover, { passive: true });
+    var med = { dts: [], ant: 0, cuadros: 0 };
     function cuadro(ahora) {
       if (!e.vivo) return;
       var t = (ahora - e.t0) / 1000;
+      // del cuadro 20 al 80 se mide si la placa llega: si la mitad de esos 60 cuadros va a menos de ~38 por segundo,
+      // menos resolución, una sola vez (a batería Windows ya frena todo a ~40 y bajar la resolución no lo cambia)
+      if (calidad === 1 && med.dts.length < 60) {
+        var dt = med.ant ? ahora - med.ant : 0; med.ant = ahora;
+        if (++med.cuadros > 20 && dt > 0 && dt < 250) med.dts.push(dt);
+        if (med.dts.length === 60 && med.dts.filter(function (x) { return x > 26; }).length > 30) { calidad = .72; armarMascara(); }
+      }
       if (!e.listo) { e.tx = .08 + .84 * e.prog; e.ty = .6 + Math.sin(t * 1.2) * .03; }          // la luz recorre el nombre: es la carga
       else if (!e.mouse) { e.tx = .5 + Math.sin(t * .45) * .33; e.ty = .56 + Math.sin(t * .7) * .13; }   // sola, da vueltas
       e.x += (e.tx - e.x) * .055; e.y += (e.ty - e.y) * .055; e.pot += (e.tpot - e.pot) * .05;
@@ -1857,8 +1898,8 @@ html.cursor-propio,html.cursor-propio *{cursor:none!important}
     });
 
   // Three.js se carga aparte: si falla (sin internet o sin WebGL), queda la grilla simple
-  var importar = new Function('u', 'return import(u)');
-  importar('https://cdn.jsdelivr.net/npm/three@0.186.1/+esm').then(function (THREE) {
+  // copia local (assets/vendor): el portfolio no ejecuta código de otros servidores
+  import('./assets/vendor/three-0.186.1.module.js').then(function (THREE) {
     lienzo = iniciar3D(THREE);
     if (!lienzo) throw new Error('sin WebGL');
     H.classList.add('con3d');
