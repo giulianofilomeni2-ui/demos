@@ -188,7 +188,7 @@ h2{font-size:clamp(2.1rem,4.6vw,3.9rem)}
 .calco small{font-family:'Space Mono',monospace;font-size:.55em;letter-spacing:.14em;line-height:1.35}
 .calco b{font-family:'Bowlby One',sans-serif;font-weight:400;font-size:1.7em;line-height:1;margin:.12em 0}
 
-/* Cinta de palabras */
+/* Cinta con datos de Adventure */
 .cinta{background:var(--navy);color:var(--amarillo);overflow:hidden;padding:20px 0;position:relative;z-index:4;margin-top:-1px}
 .cinta-track{display:flex;width:max-content;will-change:transform}
 .cinta-track span{font-family:'Bowlby One',sans-serif;font-size:clamp(1.5rem,3vw,2.4rem);white-space:nowrap;padding:0 .55em;display:flex;align-items:center;gap:.55em}
@@ -348,11 +348,11 @@ h2{font-size:clamp(2.1rem,4.6vw,3.9rem)}
 .cara{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px;gap:6px}
 .frente{background:var(--papel);color:var(--navy);box-shadow:0 14px 30px -20px rgba(24,28,64,.5)}
 .frente small,.dorso small{font-family:'Space Mono',monospace;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
-.frente b{font-family:'Bowlby One',sans-serif;font-weight:400;font-size:2.1rem;line-height:1}
+.frente .duda{font-family:'Caveat',cursive;font-style:normal;font-weight:600;font-size:2.3rem;line-height:1;max-width:14ch;text-wrap:balance}
 .frente .gira{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;color:var(--gris);margin-top:8px}
 .frente .gira svg{width:16px;height:16px}
 .dorso{background:var(--navy);color:#fff;transform:rotateY(180deg)}
-.dorso b{font-family:'Bowlby One',sans-serif;font-weight:400;font-size:2rem;line-height:1;color:var(--amarillo)}
+.dorso b{font-family:'Bowlby One',sans-serif;font-weight:400;font-size:1.75rem;line-height:1.05;color:var(--amarillo);text-wrap:balance}
 .dorso p{margin:6px 0 0;font-size:.92rem;line-height:1.4;max-width:30ch}
 
 /* Postales */
@@ -456,10 +456,10 @@ h2{font-size:clamp(2.1rem,4.6vw,3.9rem)}
   .hoja+.hoja{border-top:2px dashed rgba(38,44,91,.15)}
   .sello{width:122px;height:122px}
   .palabras{margin:0 10px;border-radius:34px;padding:80px 0}
-  .cartas{gap:12px}
-  .carta{height:190px}
-  .frente b{font-size:1.6rem}
-  .dorso b{font-size:1.45rem}
+  .cartas{gap:12px;grid-template-columns:1fr}
+  .carta{height:172px}
+  .frente .duda{font-size:2rem}
+  .dorso b{font-size:1.4rem}
   .dorso p{font-size:.84rem}
   .grilla-postales{grid-template-columns:1fr 1fr;gap:18px 14px}
   .postal{padding:8px 8px 12px;border-radius:14px}
@@ -734,13 +734,13 @@ h2{font-size:clamp(2.1rem,4.6vw,3.9rem)}
   </div>
 </section>
 
-<!-- PALABRAS -->
+<!-- DUDAS QUE SE DAN VUELTA -->
 <section class="palabras" aria-labelledby="t-palabras">
   <div class="envase">
-    <h2 id="t-palabras" data-aparece>Ya sabés más inglés<br>del que creés.</h2>
-    <p class="bajada" data-aparece style="--d:.08s" >Tocá cada palabra y mirá de dónde viene.</p>
+    <h2 id="t-palabras" data-aparece>Toda duda<br>tiene vuelta.</h2>
+    <p class="bajada" data-aparece style="--d:.08s">Las preguntas de siempre antes de anotarse. Tocá cada una y mirá la respuesta.</p>
     <div class="cartas" id="cartas"></div>
-    <div class="nota" data-n="6">Sigue la serie que ya publican en Instagram (como la del panqueque). El mismo contenido también trabaja en la web.</div>
+    <div class="nota" data-n="6">Cada tarjeta contesta una duda antes de que la pregunten, y cada respuesta es una razón para elegir Adventure, con datos de su propia web. Se pueden cambiar por las preguntas que más les llegan por WhatsApp.</div>
   </div>
 </section>
 
@@ -846,13 +846,13 @@ const CONFIG = {
       turnos: [] }
   ],
   niveles: ['Kinder', 'Beginner', 'Elementary', 'Pre-Intermediate', 'Intermediate', 'Upper-Intermediate', 'Advanced'],
-  palabras: [
-    { es: 'Panqueque', en: 'Pancake', dato: '«Pan» es sartén y «cake», torta: una torta hecha en la sartén.' },
-    { es: 'Bife', en: 'Beef', dato: 'En inglés «beef» es la carne de vaca. Acá se quedó con el corte.' },
-    { es: 'Fútbol', en: 'Football', dato: '«Foot» es pie y «ball», pelota. Llegó con los ingleses del ferrocarril.' },
-    { es: 'Suéter', en: 'Sweater', dato: 'Viene de «to sweat», transpirar: al principio era ropa para entrenar.' },
-    { es: 'Sándwich', en: 'Sandwich', dato: 'Por el conde de Sandwich, que según la historia comía así para no dejar las cartas.' },
-    { es: 'Líder', en: 'Leader', dato: 'De «to lead», guiar: el que va adelante.' }
+  dudas: [
+    { duda: '¿No es muy chico para el inglés?', titulo: 'Desde los 3 años', texto: 'A esa edad el idioma entra jugando, igual que el castellano.' },
+    { duda: '¿Y si no le gusta?', titulo: 'Primera clase sin cargo', texto: 'Viene, prueba, y después deciden. Sin compromiso.' },
+    { duda: '¿El certificado sirve de algo?', titulo: 'Aval de la UTN', texto: 'Cada nivel termina con un certificado nacional oficial.' },
+    { duda: '¿Cómo sé que es serio?', titulo: '+18 años', texto: 'Enseñando inglés en el Macrocentro de Santa Fe, a una cuadra de Bv. Pellegrini.' },
+    { duda: '¿Lo va a usar alguna vez?', titulo: 'Intercambios', texto: 'Con otros países e inmersiones en el idioma, para usar el inglés de verdad.' },
+    { duda: '¿Y si no llego a ir al instituto?', titulo: 'Clases online', texto: 'Desde cualquier lugar del país, sin moverte de tu casa.' }
   ],
   postales: [
     { t: 'El aula de Kinder', f: '#FFE47A', r: -2 },
@@ -908,7 +908,7 @@ const CONFIG = {
   /* ---------- Cinta de palabras ---------- */
   (function cinta() {
     const track = $('#cinta');
-    const palabras = ['Hello', 'Let’s go', 'Well done', 'I can', 'See you', 'Good job', 'Friends', 'Ready?'];
+    const palabras = ['Inscripciones abiertas todo el año', '+18 años en Santa Fe', 'De Kinder a Advanced', 'Exámenes internacionales', 'Niños, adolescentes y adultos', 'Inmersiones en el idioma'];
     const avion = '<svg viewBox="0 0 24 24" fill="currentColor"><g transform="rotate(90 12 12)"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></g></svg>';
     const tanda = palabras.map((p) => '<span>' + p + avion + '</span>').join('');
     track.innerHTML = tanda + tanda + tanda;
@@ -1266,15 +1266,15 @@ const CONFIG = {
     sellos.forEach((s) => io.observe(s));
   })();
 
-  /* ---------- Palabras que se dan vuelta ---------- */
-  (function palabras() {
+  /* ---------- Dudas que se dan vuelta ---------- */
+  (function dudas() {
     const g = $('#cartas');
     const giro = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>';
-    g.innerHTML = CONFIG.palabras.map((p, i) =>
-      '<button type="button" class="carta" data-aparece style="--d:' + (i % 3) * 0.07 + 's" aria-pressed="false" aria-label="' + p.es + ': tocá para ver la palabra en inglés">' +
+    g.innerHTML = CONFIG.dudas.map((p, i) =>
+      '<button type="button" class="carta" data-aparece style="--d:' + (i % 3) * 0.07 + 's" aria-pressed="false" aria-label="' + p.duda + ' Tocá para ver la respuesta">' +
         '<span class="carta-in">' +
-          '<span class="cara frente"><small>En castellano</small><b>' + p.es + '</b><span class="gira">' + giro + 'Dala vuelta</span></span>' +
-          '<span class="cara dorso"><small>En inglés</small><b>' + p.en + '</b><p>' + p.dato + '</p></span>' +
+          '<span class="cara frente"><small>La duda</small><em class="duda">' + p.duda + '</em><span class="gira">' + giro + 'Dala vuelta</span></span>' +
+          '<span class="cara dorso"><small>En Adventure</small><b>' + p.titulo + '</b><p>' + p.texto + '</p></span>' +
         '</span>' +
       '</button>').join('');
     $$('.carta', g).forEach((c) => c.addEventListener('click', () => {
