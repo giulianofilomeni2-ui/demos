@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ES/FP6/M6kRBMx8bfp9TvrHH4aXFzs2rG9fpIrslZzU=' 'sha256-WnqRvw/CoaN6DlqzoudRBdd33KO4SBWlkK0iFGhTknw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self' https://giulianofilomeni2-ui.github.io; media-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ES/FP6/M6kRBMx8bfp9TvrHH4aXFzs2rG9fpIrslZzU=' 'sha256-5hVGormhuWPiKIweCdf516ON7BbRpSC3XeX90i7fnw4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self' https://giulianofilomeni2-ui.github.io; media-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Giuliano Filomeni · Portfolio</title>
@@ -167,6 +167,31 @@ img{display:block;max-width:100%;height:auto}
 .canal small{font:500 13px/1.3 var(--sans);letter-spacing:-.005em;opacity:.6;text-align:right;overflow-wrap:anywhere}
 .canal .tx{display:inline-block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .canal small{transition:opacity .3s}
+/* precios: el mismo panel que contacto, más ancho, con los tres planes en columnas (en el celu, uno abajo del otro) */
+.capa.precios{overflow-y:auto;overscroll-behavior:contain;padding:64px 16px 40px}
+.caja.ancha{width:min(1120px,100%);padding:24px 28px 28px;background:#121212}   /* opaca: el lienzo no se ve a través de los precios */
+.p-titulo{font:600 clamp(30px,4.2vw,52px)/1.02 var(--sans);letter-spacing:-.045em;max-width:21ch;margin:22px 0 12px;text-wrap:balance}
+.p-bajada{font:500 15.5px/1.45 var(--sans);letter-spacing:-.01em;color:rgba(236,235,231,.68);max-width:56ch}
+.planes{display:grid;grid-template-columns:repeat(3,1fr);margin-top:30px;border-top:1px solid var(--linea)}
+.plan{display:flex;flex-direction:column;gap:20px;padding:26px 26px 26px 0}
+.plan + .plan{padding-left:26px;border-left:1px solid var(--linea)}
+.plan:last-child{padding-right:0}
+.p-cab h3{font:600 26px/1 var(--sans);letter-spacing:-.04em}
+.p-cab p{margin-top:8px;font:500 14px/1.4 var(--sans);letter-spacing:-.005em;color:rgba(236,235,231,.62)}
+.p-precio{display:grid;gap:5px}
+.p-precio .mono{color:rgba(236,235,231,.5)}
+.p-precio b{font:600 clamp(36px,3.6vw,48px)/1 var(--sans);letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin:2px 0 4px}
+.p-mes{font:500 15px/1.35 var(--sans);letter-spacing:-.01em;color:rgba(236,235,231,.72)}
+.p-mes strong{color:var(--tinta);font-weight:650}
+.p-anio{font:500 12.5px/1.3 var(--sans);color:rgba(236,235,231,.46);font-variant-numeric:tabular-nums}
+.plan ul{list-style:none;display:grid;gap:9px;font:500 14px/1.4 var(--sans);letter-spacing:-.005em}
+.plan li{position:relative;padding-left:20px}
+.plan li::before{content:"";position:absolute;left:1px;top:.68em;width:9px;height:1.5px;border-radius:2px;background:currentColor;opacity:.5}
+.p-cta{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:12px 17px;border-radius:999px;background:var(--tinta);color:#111;font:600 14px/1 var(--sans);letter-spacing:-.01em;transition:transform .2s,background .2s}
+.p-cond{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:12px 34px;padding-top:22px;border-top:1px solid var(--linea);font:500 13.5px/1.5 var(--sans);letter-spacing:-.005em;color:rgba(236,235,231,.7)}
+.p-cond b{color:var(--tinta);font-weight:600}
+.p-pie{margin-top:20px;font:500 13px/1.45 var(--sans);color:rgba(236,235,231,.55)}
+.p-pie a{color:var(--tinta);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 
 /* globito de contacto: un botón de vidrio abajo a la derecha que abre WhatsApp y Gmail; queda encima de las fichas */
 .globo{position:fixed;right:var(--g);bottom:22px;z-index:55;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none;font-family:var(--sans);color:var(--tinta)}
@@ -372,6 +397,8 @@ html.cursor-propio,html.cursor-propio *{cursor:none!important}
   html:not(.g) .probar:hover,html:not(.g) .boton:hover{transform:translateY(-2px)}
   .canal:hover .tx{transform:translateX(12px)}
   .canal:hover small{opacity:1}
+  html:not(.g) .p-cta:hover{transform:translateY(-2px)}
+  .p-pie a:hover{text-decoration-thickness:2px}
   .g-boton:hover{background:rgba(12,12,12,.36)}
   .g-canal:hover,.g-copiar:hover{background:rgba(255,255,255,.08)}
   .g-canal:hover .g-flecha{transform:translate(2px,-2px);stroke:var(--tinta)}
@@ -407,6 +434,12 @@ html.cursor-propio,html.cursor-propio *{cursor:none!important}
   .h-indice li.on button i{transform:none;width:17px}
   .h-dato{bottom:20px}
   .h-dato{display:none}
+  .capa.precios{padding:58px 10px 24px}
+  .caja.ancha{padding:20px 18px 22px}
+  .planes{grid-template-columns:1fr}
+  .plan,.plan + .plan{padding:24px 0;border-left:0}
+  .plan + .plan{border-top:1px solid var(--linea)}
+  .p-cond{grid-template-columns:1fr;gap:10px}
   .etq{left:50%!important;top:auto!important;bottom:72px;transform:translateX(-50%)!important;pointer-events:auto;padding:11px 15px}
   .plano{padding-top:90px}
   .f-portada{padding:clamp(16px,3vh,30px) 0 clamp(48px,8vh,70px)}
@@ -428,14 +461,14 @@ html.cursor-propio,html.cursor-propio *{cursor:none!important}
   .g-cols{grid-template-columns:repeat(4,1fr);gap:12px}
   .g-cols i:nth-child(n+5){display:none}
 }
-/* celus angostos: el nombre en una línea y la navegación más compacta; en los más chicos WhatsApp queda dentro de Contacto */
+/* celus angostos: el nombre en una línea y la navegación más compacta; WhatsApp queda en el globito y dentro de Contacto */
 @media (max-width:420px){
   .h-nombre h1{white-space:nowrap;font-size:14.5px}
   .logo{height:24px}
   .h-nombre{gap:9px}
   .h-nav{gap:16px;font-size:12.5px}
 }
-@media (max-width:365px){
+@media (max-width:440px){
   .h-nav a[href^="https://wa.me"]{display:none}
 }
 @media (prefers-reduced-motion:reduce){
@@ -469,7 +502,8 @@ html.cursor-propio,html.cursor-propio *{cursor:none!important}
         <span class="h-sub">Sitios y apps web · Córdoba, AR</span>
       </div>
     </a>
-    <nav class="h-nav" aria-label="Contacto">
+    <nav class="h-nav" aria-label="Precios y contacto">
+      <button data-iman id="abrir-precios" type="button" aria-haspopup="dialog">Precios</button>
       <a data-iman href="https://wa.me/5493516655499?text=Hola%20Giuliano%2C%20vi%20tu%20portfolio." target="_blank" rel="noopener">WhatsApp ↗</a>
       <button data-iman id="abrir-contacto" type="button" aria-haspopup="dialog">Contacto</button>
     </nav>
@@ -505,6 +539,42 @@ html.cursor-propio,html.cursor-propio *{cursor:none!important}
     <a class="canal" href="mailto:giulianofilomeni2@gmail.com"><span class="tx">Mail</span> <small>giulianofilomeni2@gmail.com</small></a>
     <a class="canal" href="https://www.linkedin.com/in/giuliano-filomeni-4b430224b/" target="_blank" rel="noopener"><span class="tx">LinkedIn</span> <small>Giuliano Filomeni</small></a>
     <a class="canal" href="https://github.com/giulianofilomeni2-ui" target="_blank" rel="noopener"><span class="tx">GitHub</span> <small>giulianofilomeni2-ui</small></a>
+  </div>
+</div>
+
+<!-- precios: se abre con el botón "Precios" de arriba. Los números salen de la Sheet "Lista de precios" (12/12/2026) -->
+<div class="capa precios" id="precios" role="dialog" aria-modal="true" aria-labelledby="p-titulo" hidden>
+  <div class="caja ancha">
+    <div class="fila"><span class="mono">Precios en pesos · diciembre 2026</span><button class="pill" type="button" data-cerrar data-iman>Cerrar ✕</button></div>
+    <h2 class="p-titulo" id="p-titulo">Tu página a medida, en un pago o por mes.</h2>
+    <p class="p-bajada">En un pago sale menos y el precio queda congelado. Por mes no ponés nada al arrancar.</p>
+    <div class="planes">
+    <article class="plan">
+      <div class="p-cab"><h3>Esencial</h3><p>Para estar en internet con lo justo y que te escriban.</p></div>
+      <div class="p-precio"><span class="mono">Pago único</span><b>$300.000</b><span class="p-mes">o <strong>$85.000 por mes</strong></span><span class="p-anio">Por mes, en 12 meses: $1.020.000</span></div>
+      <ul><li>Una página, hasta 6 secciones</li><li>Diseño a medida, sin plantilla</li><li>Botón directo a tu WhatsApp</li><li>Los textos los pasás vos</li><li>Entrega en 5 días hábiles</li></ul>
+      <a class="p-cta" data-iman href="https://wa.me/5493516655499?text=Hola%20Giuliano%2C%20vi%20tu%20portfolio%20y%20me%20interesa%20el%20plan%20Esencial." target="_blank" rel="noopener">Consultar por Esencial <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="plan">
+      <div class="p-cab"><h3>Pro</h3><p>Para que la página te traiga consultas.</p></div>
+      <div class="p-precio"><span class="mono">Pago único</span><b>$450.000</b><span class="p-mes">o <strong>$100.000 por mes</strong></span><span class="p-anio">Por mes, en 12 meses: $1.200.000</span></div>
+      <ul><li>Todo lo del Esencial</li><li>Los textos los escribo yo</li><li>Google: SEO técnico y Analytics</li><li>Animaciones hechas a medida</li><li>Una herramienta para tus clientes: turnero, cotizador o buscador</li><li>Entrega en 7 a 10 días</li></ul>
+      <a class="p-cta" data-iman href="https://wa.me/5493516655499?text=Hola%20Giuliano%2C%20vi%20tu%20portfolio%20y%20me%20interesa%20el%20plan%20Pro." target="_blank" rel="noopener">Consultar por Pro <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="plan">
+      <div class="p-cab"><h3>Pro+</h3><p>Para varias páginas, catálogo o blog.</p></div>
+      <div class="p-precio"><span class="mono">Pago único</span><b>$800.000</b><span class="p-mes">o <strong>$130.000 por mes</strong></span><span class="p-anio">Por mes, en 12 meses: $1.560.000</span></div>
+      <ul><li>Todo lo del Pro</li><li>Hasta 5 páginas</li><li>Catálogo o blog que editás vos</li><li>IA integrada: chatbot, turnero o lo que quieras automatizar</li><li>Entrega en 2 a 3 semanas</li></ul>
+      <a class="p-cta" data-iman href="https://wa.me/5493516655499?text=Hola%20Giuliano%2C%20vi%20tu%20portfolio%20y%20me%20interesa%20el%20plan%20Pro%2B." target="_blank" rel="noopener">Consultar por Pro+ <span aria-hidden="true">↗</span></a>
+    </article>
+    </div>
+    <ul class="p-cond">
+      <li><b>En un pago:</b> mitad al empezar y mitad al entregar. El precio queda congelado aunque la lista suba.</li>
+      <li><b>Por mes:</b> sin pago inicial y con un mínimo de 12 meses. Incluye el hosting y hasta 2 cambios por mes. Al mes 12 la página es tuya.</li>
+      <li><b>Mantenimiento:</b> con el pago único es opcional. $45.000 por mes: hosting, copias de seguridad y hasta 2 cambios.</li>
+      <li><b>En todos los planes:</b> 2 rondas de cambios y 30 días de soporte sin cargo. El dominio va a tu nombre.</li>
+    </ul>
+    <p class="p-pie">La primera versión de prueba es sin compromiso. ¿Estás fuera de Argentina? <a href="https://wa.me/5493516655499?text=Hola%20Giuliano%2C%20vi%20tu%20portfolio.%20Estoy%20fuera%20de%20Argentina%20y%20quer%C3%ADa%20consultarte%20los%20precios." target="_blank" rel="noopener">Escribime</a> y te paso los precios en dólares.</p>
   </div>
 </div>
 
@@ -790,6 +860,7 @@ html.cursor-propio,html.cursor-propio *{cursor:none!important}
   }, true);
   $$('.g-canal', globo).forEach(function (a) { a.addEventListener('click', function () { setTimeout(cerrarGlobo, 250); }); });
   $('#abrir-contacto').addEventListener('click', function () { cerrarGlobo(); });
+  $('#abrir-precios').addEventListener('click', function () { cerrarGlobo(); });
   gCopiar.addEventListener('click', function () {
     function ok() {
       gCopiar.classList.add('ok'); gCopiar.setAttribute('aria-label', 'Mail copiado');
@@ -1095,6 +1166,25 @@ html.cursor-propio,html.cursor-propio *{cursor:none!important}
   }
   $('#abrir-contacto').addEventListener('click', abrirContacto);
   capa.addEventListener('click', function (e) { if (e.target === capa || e.target.closest('[data-cerrar]')) cerrarContacto(); });
+
+  // ---------- precios ----------
+  var precios = $('#precios');
+  function abrirPrecios() {
+    precios.hidden = false; precios.scrollTop = 0;
+    requestAnimationFrame(function () { precios.classList.add('abierta'); });
+    if (!quieto) {
+      G.fromTo($('.caja', precios), { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: 'expo.out' });
+      G.fromTo($$('.fila, .p-titulo, .p-bajada, .plan, .p-cond, .p-pie', precios), { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: .8, ease: 'expo.out', stagger: .05, delay: .08 });
+    }
+    $('[data-cerrar]', precios).focus();
+  }
+  function cerrarPrecios() {
+    precios.classList.remove('abierta');
+    setTimeout(function () { precios.hidden = true; }, 250);
+    $('#abrir-precios').focus({ preventScroll: true });
+  }
+  $('#abrir-precios').addEventListener('click', abrirPrecios);
+  precios.addEventListener('click', function (e) { if (e.target === precios || e.target.closest('[data-cerrar]')) cerrarPrecios(); });
 
   // ---------- grilla escondida (Ctrl+G) ----------
   var grilla = $('#grilla'), gCols = $$('.g-cols i', grilla);
@@ -1600,10 +1690,11 @@ html.cursor-propio,html.cursor-propio *{cursor:none!important}
       if (grilla.classList.contains('ver')) alternarGrilla();
       else if (globoAbierto()) cerrarGlobo(true);
       else if (!capa.hidden) cerrarContacto();
+      else if (!precios.hidden) cerrarPrecios();
       else if (fichaAbierta >= 0) volver();
       return;
     }
-    if (fichaAbierta >= 0 || !capa.hidden || ocupado || !lienzo) return;
+    if (fichaAbierta >= 0 || !capa.hidden || !precios.hidden || ocupado || !lienzo) return;
     lienzo.tecla(e);
   });
   try { console.log('%cGF%c  Three.js + GSAP, hecho a mano. Probá Ctrl+G.', 'font:600 14px Arial,sans-serif;color:#0b0b0b;background:#ecebe7;padding:5px 9px;border-radius:3px', 'font:12px ui-monospace,monospace'); } catch (er) {}
@@ -1624,9 +1715,12 @@ html.cursor-propio,html.cursor-propio *{cursor:none!important}
     'uniform float uPot;',
     'uniform float uT;',
     'uniform float uFlash;',
-    'uniform vec4 uCaja;',   // dónde hay letras (con su bisel), en uv: fuera de esa caja la pared es plana
+    'uniform vec4 uCaja;',
+    'uniform float uF;',   // número de cuadro
+    'uniform float uA;',   // cuánto pesa este cuadro sobre el anterior   // dónde hay letras (con su bisel), en uv: fuera de esa caja la pared es plana
     'varying vec2 vUv;',
     'float alto(vec2 q) { vec3 m = TX(uM, q).rgb; return smoothstep(.06, .94, m.g) * .88 + m.b * .12; }',
+    'float altoS(vec2 q) { vec4 m = TX(uM, q); return smoothstep(.04, .9, m.a) * .88 + m.b * .12; }',
     'bool dentro(vec2 q) { return all(greaterThanEqual(q, uCaja.xy)) && all(lessThanEqual(q, uCaja.zw)); }',
     // ¿el segmento a-b pasa por la caja de las letras? (si no, ni la sombra ni los haces necesitan muestrear)
     'bool cruza(vec2 a, vec2 b) {',
@@ -1654,16 +1748,16 @@ html.cursor-propio,html.cursor-propio *{cursor:none!important}
     '  float dif = pow(max(dot(N, Ld), 0.), 1.35);',
     '  float att = uPot / (1. + 4.5 * dist * dist);',
     '  float esp = pow(max(dot(N, normalize(Ld + vec3(0., 0., 1.))), 0.), 64.) * .95;',
-    // sombra corta de las letras sobre la pared: cada muestra suma de a poco (smoothstep) y arranca corrida
-    // un poco distinto en cada píxel (ruido entrelazado), así no se ven copias escalonadas del nombre sino una penumbra continua
+    // sombra corta de las letras sobre la pared: las muestras leen el nombre desenfocado (canal A) y suman de a poco,
+    // así la penumbra sale continua sin ruido (antes cada píxel arrancaba corrido y quedaba un rayado fijo)
     '  float j = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715))));',
     '  float oc = 0.;',
     '  if (cruza(uv, uv + vec2(D.x / asp, D.y) * .192)) {',
     '    for (int i = 0; i < 12; i++) {',
-    '      float t = (float(i) + .5 + j) * .0158;',
+    '      float t = (float(i) + 1.) * .0158;',
     '      vec3 Q = P + D * t;',
-    '      float dh = alto(vec2(Q.x / asp + .5, Q.y + .5)) * .05 - Q.z;',
-    '      oc += smoothstep(.0012, .0065, dh) * (1. - t * 2.6);',
+    '      float dh = altoS(vec2(Q.x / asp + .5, Q.y + .5)) * .05 - Q.z;',
+    '      oc += smoothstep(.001, .008, dh) * (1. - t * 2.6);',
     '    }',
     '  }',
     '  float som = 1. - clamp(oc * .068, 0., .72);',
@@ -1674,10 +1768,10 @@ html.cursor-propio,html.cursor-propio *{cursor:none!important}
     // haces de luz en el aire, desde cada punto hacia la luz, cortados por las letras
     '  vec2 lu = uL.xy; float ray = 7.848; float w = 1.;',   // sin letras en el camino: la suma de los pesos (1 - .9186^12) / .0814
     '  if (cruza(uv, lu)) {',
-    '    ray = 0.;',
+    '    ray = 0.; float jr = fract(j + uF * .618034);',
     '    for (int i = 0; i < 12; i++) {',
-    '      vec2 q = mix(uv, lu, (float(i) + j) / 12.);',
-    '      ray += (1. - TX(uM, q).g * .85) * w;',
+    '      vec2 q = mix(uv, lu, (float(i) + jr) / 12.);',
+    '      ray += (1. - TX(uM, q).a * .85) * w;',
     '      w *= .9186;',
     '    }',
     '  }',
@@ -1688,8 +1782,9 @@ html.cursor-propio,html.cursor-propio *{cursor:none!important}
     '  col += tinte * exp(-d2 * d2 * 22.) * .35 * uPot;',
     '  col = 1. - exp(-col * 1.35);',
     '  col = mix(col, vec3(1.), uFlash);',
-    '  col += (h21(gl_FragCoord.xy + uT) - .5) / 255.;',
-    '  gl_FragColor = vec4(col, 1.);',
+    // el grano va más fuerte porque se mezcla con los cuadros anteriores: si no, el promedio lo borra y aparecen anillos
+    '  col += (h21(gl_FragCoord.xy + uT) - .5) * 6. / 255.;',
+    '  gl_FragColor = vec4(col, uA);',
     '}'
   ].join('\n');
 
@@ -1697,7 +1792,7 @@ html.cursor-propio,html.cursor-propio *{cursor:none!important}
   var LOGO = ['M390.5 0H269C137 0 0 100 0 248C0 364 93 493 281 493H391V206H221L301 288V411H271C187 411 89 350 89 248C89 158 172 84 268 84H390.5Z',
               'M419 0H788L704 84H419Z', 'M419 206H717L633 290H508.5V479L419 586Z'];
   function iniciarLuz(cv) {
-    var gl = cv.getContext('webgl', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+    var gl = cv.getContext('webgl', { antialias: false, alpha: false, depth: false, stencil: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
     if (!gl) return null;
     function sh(tipo, src) { var s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; }
     // con texture2DLod el compilador puede saltear de verdad los muestreos fuera de las letras (con texture2D los hace igual)
@@ -1708,10 +1803,13 @@ html.cursor-propio,html.cursor-propio *{cursor:none!important}
     var pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
     gl.useProgram(pr);
+    // cada cuadro pesa un 35 % sobre lo que ya había: el ruido de los haces cambia de cuadro a cuadro y así se promedia
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    var fresco = true;   // después de cambiar el tamaño el lienzo queda vacío: el primer cuadro va entero
     var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     var ap = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
-    var U = {}; ['uM', 'uRes', 'uTx', 'uL', 'uPot', 'uT', 'uFlash', 'uCaja'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+    var U = {}; ['uM', 'uRes', 'uTx', 'uL', 'uPot', 'uT', 'uFlash', 'uCaja', 'uF', 'uA'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
     var tex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
@@ -1719,14 +1817,15 @@ html.cursor-propio,html.cursor-propio *{cursor:none!important}
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.uniform1i(U.uM, 0);
 
-    // Resolución: hasta 820 mil píxeles (un 33 % más que antes; la luz y las sombras son suaves, no necesitan más).
+    // Resolución: hasta 900 mil píxeles. Así una notebook de 1366 x 768 dibuja 1 a 1 (con 820 mil quedaba al 97 %
+    // y el estirado se notaba como píxeles repetidos). La luz y las sombras son suaves, no necesitan más.
     // Si la placa no llega a ~50 cuadros, se baja una sola vez (calidad) y se rearma la máscara.
     var calidad = 1;
-    function escala() { var px = innerWidth * innerHeight; return calidad * Math.min(Math.min(1.25, window.devicePixelRatio || 1), Math.sqrt(820000 / px)); }
+    function escala() { var px = innerWidth * innerHeight; return calidad * Math.min(Math.min(1.25, window.devicePixelRatio || 1), Math.sqrt(900000 / px)); }
     function lienzo2d(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
     function armarMascara() {
       var s = escala(), W = Math.max(2, Math.round(innerWidth * s)), Hh = Math.max(2, Math.round(innerHeight * s));
-      cv.width = W; cv.height = Hh;
+      cv.width = W; cv.height = Hh; fresco = true;
       var chico = innerWidth < 761;
       var fs = chico ? Math.min(W * .19, Hh * .1) : Math.min(W * .102, Hh * .19), fp = fs * (chico ? .15 : .13);
       var lineas = chico ? ['Giuliano', 'Filomeni'] : ['Giuliano Filomeni'];
@@ -1768,15 +1867,15 @@ html.cursor-propio,html.cursor-propio *{cursor:none!important}
       var nR = cNom.getContext('2d').getImageData(0, 0, W, Hh).data, pR = cPor.getContext('2d').getImageData(0, 0, W, Hh).data;
       var nG = desenfoque(cNom, fs * .022), nB = desenfoque(cNom, fs * .1);
       var pG = desenfoque(cPor, fp * .07), pB = desenfoque(cPor, fp * .3);
-      var base = lienzo2d(W, Hh), b = base.getContext('2d'), img = b.createImageData(W, Hh), d = img.data;
+      var nA = desenfoque(cNom, fs * .04), pA = desenfoque(cPor, fp * .14);   // A: para sombras y haces
+      var d = new Uint8Array(W * Hh * 4);
       var x0 = W, x1 = -1, y0c = Hh, y1c = -1;   // la caja donde hay algo de letra (para que el shader no muestree la pared vacía)
       for (var n = 0; n < d.length; n += 4) {
-        d[n] = Math.max(nR[n], pR[n]); d[n + 1] = Math.max(nG[n], pG[n]); d[n + 2] = Math.max(nB[n], pB[n] * .7); d[n + 3] = 255;
+        d[n] = Math.max(nR[n], pR[n]); d[n + 1] = Math.max(nG[n], pG[n]); d[n + 2] = Math.max(nB[n], pB[n] * .7); d[n + 3] = Math.max(nA[n], pA[n]);
         if (d[n + 1] || d[n + 2]) { var px = (n >> 2) % W, py = (n >> 2) / W | 0; if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0c) y0c = py; if (py > y1c) y1c = py; }
       }
-      b.putImageData(img, 0, 0);
       gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, base);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, W, Hh, 0, gl.RGBA, gl.UNSIGNED_BYTE, d);
       gl.viewport(0, 0, W, Hh);
       gl.uniform2f(U.uRes, W, Hh); gl.uniform2f(U.uTx, 1 / W, 1 / Hh);
       if (x1 < 0) gl.uniform4f(U.uCaja, 2, 2, -2, -2);   // nada dibujado: caja vacía
@@ -1787,7 +1886,7 @@ html.cursor-propio,html.cursor-propio *{cursor:none!important}
     function alCambiar() { clearTimeout(rz); rz = setTimeout(armarMascara, 160); }
     addEventListener('resize', alCambiar);
 
-    var e = { x: .08, y: .6, tx: .08, ty: .6, pot: .15, tpot: .3, flash: 0, listo: false, prog: 0, vivo: true, raf: 0, t0: performance.now(), mouse: false };
+    var e = { f: 0, x: .08, y: .6, tx: .08, ty: .6, pot: .15, tpot: .3, flash: 0, listo: false, prog: 0, vivo: true, raf: 0, t0: performance.now(), mouse: false };
     function mover(ev) { if (!e.listo) return; e.mouse = true; e.tx = ev.clientX / innerWidth; e.ty = 1 - ev.clientY / innerHeight; }
     addEventListener('pointermove', mover, { passive: true });
     var med = { dts: [], ant: 0, cuadros: 0 };
@@ -1804,7 +1903,7 @@ html.cursor-propio,html.cursor-propio *{cursor:none!important}
       if (!e.listo) { e.tx = .08 + .84 * e.prog; e.ty = .6 + Math.sin(t * 1.2) * .03; }          // la luz recorre el nombre: es la carga
       else if (!e.mouse) { e.tx = .5 + Math.sin(t * .45) * .33; e.ty = .56 + Math.sin(t * .7) * .13; }   // sola, da vueltas
       e.x += (e.tx - e.x) * .055; e.y += (e.ty - e.y) * .055; e.pot += (e.tpot - e.pot) * .05;
-      gl.uniform3f(U.uL, e.x, e.y, .3); gl.uniform1f(U.uPot, e.pot); gl.uniform1f(U.uT, t); gl.uniform1f(U.uFlash, e.flash);
+      gl.uniform3f(U.uL, e.x, e.y, .3); gl.uniform1f(U.uPot, e.pot); gl.uniform1f(U.uT, t); gl.uniform1f(U.uFlash, e.flash); gl.uniform1f(U.uF, e.f = (e.f + 1) % 997); gl.uniform1f(U.uA, fresco ? 1 : .35); fresco = false;
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       e.raf = requestAnimationFrame(cuadro);
     }
