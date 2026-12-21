@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cuatro Estaciones · Salón de eventos en Rosario</title><meta name="description" content="Salón de eventos en Av. Pellegrini 545, Rosario: infantiles, teens y empresariales.">
+<style>
+:root{--bg:#14201f;--ink:#f4f1ea;--soft:rgba(244,241,234,.72);--ac:#f2b84b;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:5}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+.logo{font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ac);color:#111;font-weight:700;border-radius:999px;padding:12px 22px;text-decoration:none;border:0;font-size:16px;cursor:pointer}
+.btn.big{padding:18px 30px;font-size:18px;width:100%}
+.hero{padding:64px 0 48px}
+h1{font-size:clamp(34px,8vw,60px);line-height:1.05;margin-bottom:16px;letter-spacing:-.02em}
+.hero p{color:var(--soft);font-size:18px;max-width:560px;margin-bottom:28px}
+section{padding:44px 0}h2{font-size:clamp(26px,5vw,36px);margin-bottom:20px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{margin-bottom:6px;color:var(--ac)}.card p{color:var(--soft);font-size:15px}
+.idea{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.idea p.i{color:var(--soft);margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 18px}
+.chip input{position:absolute;opacity:0}.chip span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer;user-select:none}
+.chip input:checked+span{background:var(--ac);color:#111;border-color:var(--ac);font-weight:700}
+.chip input:focus-visible+span{outline:2px solid var(--ac);outline-offset:2px}
+label.f{display:block;margin:10px 0 4px;font-size:14px;color:var(--soft)}
+input[type=text],input[type=number],select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);font-size:16px}
+.prev{margin:16px 0;padding:14px;border-radius:12px;background:rgba(0,0,0,.28);color:var(--soft);font-size:14px;white-space:pre-wrap}
+.where p{color:var(--soft)}.where a{color:var(--ac)}
+.fab{position:fixed;right:16px;bottom:16px;z-index:9;background:#25d366;color:#06240f;font-weight:800;border-radius:999px;padding:16px 22px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+footer{padding:32px 0 90px;color:var(--soft);font-size:13px;border-top:1px solid var(--line)}
+</style></head><body>
+<header><div class="wrap"><span class="logo">Cuatro Estaciones</span><a class="btn" href="https://wa.me/5493412764915?text=Hola!%20Quiero%20consultar" target="_blank" rel="noopener">Consultar fecha</a></div></header>
+<main>
+<section class="hero"><div class="wrap"><h1>Tu fiesta, en el salón de Cuatro Estaciones</h1><p>Salón de eventos en Rosario para cumpleaños infantiles, fiestas teen y eventos empresariales. Consultá fechas por WhatsApp.</p><a class="btn big" style="max-width:380px" href="#armar">Armá tu consulta</a></div></section>
+<section><div class="wrap"><h2>Qué festejamos</h2><div class="grid"><article class="card"><h3>Infantiles</h3><p>Cumpleaños y fiestas para los más chicos.</p></article><article class="card"><h3>Teens</h3><p>Fiestas pensadas para adolescentes.</p></article><article class="card"><h3>Empresarial</h3><p>Encuentros y eventos para empresas.</p></article></div></div></section>
+<section id="armar"><div class="wrap"><div class="idea"><h2>Armá tu consulta</h2><p class="i">Elegí el tipo de evento y la cantidad de invitados: se arma el mensaje y lo mandás por WhatsApp, sin escribir todo de cero.</p>
+<strong>Tipo de evento</strong><div class="chips" id="chips"><label class="chip"><input type="checkbox" value="Infantil"><span>Infantil</span></label><label class="chip"><input type="checkbox" value="Teen"><span>Teen</span></label><label class="chip"><input type="checkbox" value="Empresarial"><span>Empresarial</span></label><label class="chip"><input type="checkbox" value="Otro"><span>Otro</span></label></div>
+<label class="f" for="inv">Cantidad de invitados (aprox.)</label><input id="inv" type="number" min="1" inputmode="numeric" data-m="Invitados"><label class="f" for="fec">Fecha que tenés en mente</label><input id="fec" type="text" placeholder="Ej: sábado 14 de marzo" data-m="Fecha">
+<div class="prev" id="prev"></div>
+<a class="btn big" id="send" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a></div></div></section>
+<section class="where"><div class="wrap"><h2>Dónde estamos</h2><p>Av. Pellegrini 545, Rosario.</p><p><a href="https://www.google.com/maps/search/?api=1&query=Av.+Pellegrini+545+Rosario" target="_blank" rel="noopener">Cómo llegar</a> · <a href="https://www.instagram.com/cuatroestacionesrosario" target="_blank" rel="noopener">Instagram</a></p></div></section>
+</main>
+<footer><div class="wrap">Propuesta de diseño hecha por Giuliano Filomeni para Cuatro Estaciones. No es la página oficial.</div></footer>
+<a class="fab" href="https://wa.me/5493412764915?text=Hola!%20Quiero%20consultar" target="_blank" rel="noopener">WhatsApp</a>
+<script>
+var WA="https://wa.me/5493412764915",HEAD='Hola, quiero consultar por un evento en Cuatro Estaciones. Tipo:';
+function build(){var o=[].slice.call(document.querySelectorAll('#chips input:checked')).map(function(x){return x.value});
+var extra=[].slice.call(document.querySelectorAll('[data-m]')).map(function(e){return e.value?e.getAttribute('data-m')+': '+e.value:''}).filter(Boolean);
+var t=HEAD+(o.length?' '+o.join(', ')+'.':'')+(extra.length?' '+extra.join('. ')+'.':'')+' ¿Me pasan más información?';
+document.getElementById('prev').textContent=t;document.getElementById('send').href=WA+'?text='+encodeURIComponent(t);}
+document.addEventListener('change',build);document.addEventListener('input',build);build();
+</script></body></html>
