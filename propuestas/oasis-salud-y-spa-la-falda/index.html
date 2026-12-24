@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Oasis Salud &amp; Spa · La Falda</title>
+<style>
+:root{--bg:#f4faf8;--ink:#1d3330;--acc:#1f7a6d;--soft:#dff0ec}
+*{box-sizing:border-box;margin:0}body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);line-height:1.55}
+h1,h2,h3,.btn,label,button,nav{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:56px 22px 48px;background:var(--acc);color:#fff;text-align:center}
+header h1{font-size:2rem;line-height:1.15;margin-bottom:10px}header p{max-width:560px;margin:0 auto 22px;opacity:.95}
+.btn{display:inline-block;background:#25d366;color:#06240f;font-weight:700;padding:16px 28px;border-radius:40px;text-decoration:none;font-size:1.1rem;border:0;cursor:pointer}
+.btn.alt{background:#fff;color:var(--acc)}
+section{max-width:760px;margin:0 auto;padding:38px 22px}
+h2{font-size:1.45rem;margin-bottom:14px;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.card{background:var(--soft);border-radius:14px;padding:16px}.card h3{font-size:1rem;margin-bottom:4px}
+.card p{font-size:.93rem}
+.tool{background:var(--soft);border-radius:18px;padding:20px}
+.opt{display:flex;gap:10px;align-items:center;padding:10px 12px;margin:8px 0;background:#fff;border-radius:12px;font-size:1rem}
+.opt input{width:22px;height:22px}.opt select{margin-left:auto;font-size:1rem;padding:6px}
+.out{margin:14px 0;font-family:system-ui,sans-serif;font-size:.95rem;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif}td{padding:8px 4px;border-bottom:1px solid rgba(0,0,0,.1)}
+.fix{position:fixed;right:14px;bottom:14px;z-index:9;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+footer{padding:26px 22px 90px;text-align:center;font-size:.8rem;opacity:.7;font-family:system-ui,sans-serif}
+</style></head><body>
+<header><h1>Oasis Salud &amp; Spa</h1><p>Spa, masajes y estética facial y corporal en La Falda.</p><a class="btn" href="https://wa.me/5493548406345?text=Hola%2C%20quiero%20reservar%20un%20turno%20en%20Oasis%20Salud%20%26%20Spa.">Reservar por WhatsApp</a></header>
+<section><h2>Qué ofrecemos</h2><div class="grid"><div class="card"><h3>Spa</h3><p>Pileta climatizada de agua salada, saunas, cascadas cervicales y ducha escocesa.</p></div><div class="card"><h3>Masajes</h3><p>Relajantes y descontracturantes.</p></div><div class="card"><h3>Estética facial y corporal</h3><p>Aparatología de última generación aprobada por el Ministerio de Salud.</p></div></div></section>
+<section><h2>Horarios</h2><table><tr><td>Lunes a viernes</td><td>9 a 13 y de 16 a 20 hs</td></tr><tr><td>Sábado</td><td>15 a 20 hs</td></tr><tr><td>Domingo</td><td>9 a 13 hs</td></tr></table></section>
+<section><h2>Armá tu día de spa</h2><div class="tool" id="svc">
+<label class="opt"><input type="checkbox" value="Spa (pileta, saunas y duchas)"> Spa: pileta, saunas y duchas</label>
+<label class="opt"><input type="checkbox" value="Masaje relajante"> Masaje relajante</label>
+<label class="opt"><input type="checkbox" value="Masaje descontracturante"> Masaje descontracturante</label>
+<label class="opt"><input type="checkbox" value="Estética facial"> Estética facial</label>
+<label class="opt"><input type="checkbox" value="Estética corporal"> Estética corporal</label>
+<label>Día preferido</label><div class="opt"><select id="dia" onchange="armar()" style="margin:0;width:100%"><option>lunes</option><option>martes</option><option>miércoles</option><option>jueves</option><option>viernes</option><option>sábado</option><option>domingo</option></select></div>
+<div class="out" id="res"></div><a class="btn" id="go" href="#">Reservar por WhatsApp</a></div></section>
+<section><h2>Cómo llegar</h2><p>Av. España 293, La Falda, Córdoba.</p><p style="margin-top:12px"><a class="btn alt" style="background:var(--acc);color:#fff" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Espa%C3%B1a%20293%2C%20La%20Falda%2C%20C%C3%B3rdoba%2C%20Argentina">Abrir en Google Maps</a></p></section>
+<a class="btn fix" href="https://wa.me/5493548406345?text=Hola%2C%20quiero%20reservar%20un%20turno%20en%20Oasis%20Salud%20%26%20Spa.">WhatsApp</a>
+<footer>Propuesta de diseño hecha por Giuliano Filomeni para Oasis Salud &amp; Spa. No es la página oficial.</footer>
+<script>
+function armar(){var c=document.querySelectorAll('#svc input:checked'),a=[];c.forEach(function(x){a.push(x.value)});
+var d=document.getElementById('dia').value;
+var m='Hola, quiero reservar en Oasis Salud & Spa'+(a.length?': '+a.join(', '):'')+'. Me gustaría ir el '+d+'. ¿Hay lugar?';
+document.getElementById('go').href='https://wa.me/5493548406345?text='+encodeURIComponent(m);
+document.getElementById('res').textContent=a.length?'Tu día: '+a.join(' + '):'Elegí uno o más servicios';}
+document.querySelectorAll('#svc input').forEach(function(x){x.addEventListener('change',armar)});armar();</script>
+</body></html>

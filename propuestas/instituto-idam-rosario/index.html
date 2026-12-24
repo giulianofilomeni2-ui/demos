@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Instituto IDAM · Rosario</title>
+<style>
+:root{--bg:#fbf7f8;--ink:#2a1f26;--acc:#7a2e57;--soft:#f2e4ec}
+*{box-sizing:border-box;margin:0}body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);line-height:1.55}
+h1,h2,h3,.btn,label,button,nav{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:56px 22px 48px;background:var(--acc);color:#fff;text-align:center}
+header h1{font-size:2rem;line-height:1.15;margin-bottom:10px}header p{max-width:560px;margin:0 auto 22px;opacity:.95}
+.btn{display:inline-block;background:#25d366;color:#06240f;font-weight:700;padding:16px 28px;border-radius:40px;text-decoration:none;font-size:1.1rem;border:0;cursor:pointer}
+.btn.alt{background:#fff;color:var(--acc)}
+section{max-width:760px;margin:0 auto;padding:38px 22px}
+h2{font-size:1.45rem;margin-bottom:14px;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.card{background:var(--soft);border-radius:14px;padding:16px}.card h3{font-size:1rem;margin-bottom:4px}
+.card p{font-size:.93rem}
+.tool{background:var(--soft);border-radius:18px;padding:20px}
+.opt{display:flex;gap:10px;align-items:center;padding:10px 12px;margin:8px 0;background:#fff;border-radius:12px;font-size:1rem}
+.opt input{width:22px;height:22px}.opt select{margin-left:auto;font-size:1rem;padding:6px}
+.out{margin:14px 0;font-family:system-ui,sans-serif;font-size:.95rem;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif}td{padding:8px 4px;border-bottom:1px solid rgba(0,0,0,.1)}
+.fix{position:fixed;right:14px;bottom:14px;z-index:9;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+footer{padding:26px 22px 90px;text-align:center;font-size:.8rem;opacity:.7;font-family:system-ui,sans-serif}
+</style></head><body>
+<header><h1>Instituto IDAM</h1><p>Danza Clásica y Contemporánea en Rosario. Inscripción Ciclo 2026.</p><a class="btn" href="https://wa.me/5493417815002?text=Hola%2C%20quiero%20consultar%20por%20las%20clases%20de%20IDAM.">Escribinos por WhatsApp</a></header>
+<section><h2>Qué se cursa en IDAM</h2><div class="grid"><div class="card"><h3>Danza Clásica</h3><p>Técnica de ballet y trabajo en barra.</p></div><div class="card"><h3>Danza Moderna</h3><p>Danza moderna y contemporánea.</p></div><div class="card"><h3>Expresión Corporal</h3><p>Movimiento y expresión.</p></div><div class="card"><h3>Preparación Física</h3><p>Entrenamiento para bailarines.</p></div><div class="card"><h3>Gym Dance</h3><p>Baile y acondicionamiento físico.</p></div><div class="card"><h3>IDAM Ballet</h3><p>El cuerpo de baile del instituto.</p></div></div></section>
+<section><h2>Inscripción Ciclo 2026</h2><p>Escribinos por WhatsApp y te contamos cómo inscribirte, qué días hay clases y los horarios de cada disciplina.</p><p style="margin-top:14px"><a class="btn" href="https://wa.me/5493417815002?text=Hola%2C%20quiero%20consultar%20por%20la%20inscripci%C3%B3n%20Ciclo%202026%20en%20IDAM">Consultar inscripción</a></p></section>
+<section><h2>¿Por dónde empiezo?</h2><div class="tool"><label>¿Para quién es?</label>
+<div class="opt"><select id="edad" onchange="rec()" style="margin:0;width:100%"><option value="nina">Una niña o niño</option><option value="adolescente">Adolescente</option><option value="adulto">Adulta/o</option></select></div>
+<label>¿Qué te gustaría?</label>
+<div class="opt"><select id="obj" onchange="rec()" style="margin:0;width:100%"><option value="clasica">Aprender ballet clásico</option><option value="moderna">Bailar algo más libre y contemporáneo</option><option value="fisica">Movimiento y entrenamiento</option></select></div>
+<div class="out" id="res"></div><a class="btn" id="go" href="#">Consultar esta clase por WhatsApp</a></div></section>
+<section><h2>Seguinos</h2><p>Instagram: @idam_rosario · Facebook: IDAM Rosario</p></section>
+<section><h2>Cómo llegar</h2><p>Santa Fe 1664, Planta Alta, Rosario, Santa Fe.</p><p style="margin-top:12px"><a class="btn alt" style="background:var(--acc);color:#fff" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Santa%20Fe%201664%2C%20Rosario%2C%20Santa%20Fe">Abrir en Google Maps</a></p></section>
+<a class="btn fix" href="https://wa.me/5493417815002?text=Hola%2C%20quiero%20consultar%20por%20las%20clases%20de%20IDAM.">WhatsApp</a>
+<footer>Propuesta de diseño hecha por Giuliano Filomeni para Instituto IDAM. No es la página oficial.</footer>
+<script>
+var R={"nina":{"clasica":"Danza Clásica","moderna":"Danza Moderna","fisica":"Expresión Corporal"},
+"adolescente":{"clasica":"Danza Clásica","moderna":"Danza Moderna","fisica":"Gym Dance"},
+"adulto":{"clasica":"Danza Clásica","moderna":"Danza Moderna","fisica":"Preparación Física"}};
+function rec(){var e=document.getElementById('edad').value,o=document.getElementById('obj').value;var c=R[e][o];
+document.getElementById('res').textContent='Te sugerimos empezar por: '+c;
+var m='Hola, quiero consultar por '+c+' en el Instituto IDAM. ¿Qué días y horarios hay?';
+document.getElementById('go').href='https://wa.me/5493417815002?text='+encodeURIComponent(m);}
+rec();</script>
+</body></html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sweet Cupcakes &amp; Tea · Alta Gracia</title>
+<style>
+:root{--bg:#fff8fa;--ink:#40222f;--acc:#c2456f;--soft:#fde6ee}
+*{box-sizing:border-box;margin:0}body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);line-height:1.55}
+h1,h2,h3,.btn,label,button,nav{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:56px 22px 48px;background:var(--acc);color:#fff;text-align:center}
+header h1{font-size:2rem;line-height:1.15;margin-bottom:10px}header p{max-width:560px;margin:0 auto 22px;opacity:.95}
+.btn{display:inline-block;background:#25d366;color:#06240f;font-weight:700;padding:16px 28px;border-radius:40px;text-decoration:none;font-size:1.1rem;border:0;cursor:pointer}
+.btn.alt{background:#fff;color:var(--acc)}
+section{max-width:760px;margin:0 auto;padding:38px 22px}
+h2{font-size:1.45rem;margin-bottom:14px;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.card{background:var(--soft);border-radius:14px;padding:16px}.card h3{font-size:1rem;margin-bottom:4px}
+.card p{font-size:.93rem}
+.tool{background:var(--soft);border-radius:18px;padding:20px}
+.opt{display:flex;gap:10px;align-items:center;padding:10px 12px;margin:8px 0;background:#fff;border-radius:12px;font-size:1rem}
+.opt input{width:22px;height:22px}.opt select{margin-left:auto;font-size:1rem;padding:6px}
+.out{margin:14px 0;font-family:system-ui,sans-serif;font-size:.95rem;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif}td{padding:8px 4px;border-bottom:1px solid rgba(0,0,0,.1)}
+.fix{position:fixed;right:14px;bottom:14px;z-index:9;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+footer{padding:26px 22px 90px;text-align:center;font-size:.8rem;opacity:.7;font-family:system-ui,sans-serif}
+</style></head><body>
+<header><h1>Sweet Cupcakes &amp; Tea</h1><p>Cupcakes, tortas, tortitas en frasco y hora del té en Alta Gracia.</p><a class="btn" href="https://wa.me/5493547640113?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20Sweet%20Cupcakes%20%26%20Tea.">Hacé tu pedido por WhatsApp</a></header>
+<section><h2>Nuestras dulzuras</h2><div class="grid"><div class="card"><h3>Pastelería</h3><p>Cupcakes, tortas clásicas, tortas temáticas, tartas y budines.</p></div><div class="card"><h3>Tortitas en frasco</h3><p>Lemon Pie, Tiramisú, Selva Negra, Super Chocolate, Duraznos y Crema.</p></div><div class="card"><h3>Hora del Té</h3><p>Té en hebras y meriendas.</p></div><div class="card"><h3>Catering</h3><p>Mesas dulces y servicio de té a domicilio.</p></div><div class="card"><h3>Sorpresas</h3><p>Desayunos y meriendas sorpresa.</p></div><div class="card"><h3>Destacados</h3><p>Cupcake Jumbo Romántico y Marquise de Frutos Rojos.</p></div></div></section>
+<section><h2>Armá tu pedido</h2><div class="tool" id="ped"><div class="opt" data-n="cupcakes">cupcakes<select><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></div><div class="opt" data-n="tortitas en frasco">tortitas en frasco<select><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></div><div class="opt" data-n="budines">budines<select><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></div><div class="opt" data-n="cupcake jumbo romántico">cupcake jumbo romántico<select><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></div><div class="opt" data-n="marquise de frutos rojos">marquise de frutos rojos<select><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></div>
+<div class="out" id="res"></div><a class="btn" id="go" href="#">Enviar pedido por WhatsApp</a></div>
+<p style="margin-top:10px;font-size:.9rem">Para tortas temáticas y mesas dulces, escribinos con la fecha y la cantidad de personas.</p></section>
+<section><h2>Seguinos</h2><p>Instagram: @sweetcupcakesag</p></section>
+<section><h2>Cómo llegar</h2><p>Urquiza 179, local 1, Alta Gracia, Córdoba.</p><p style="margin-top:12px"><a class="btn alt" style="background:var(--acc);color:#fff" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Urquiza%20179%2C%20Alta%20Gracia%2C%20C%C3%B3rdoba%2C%20Argentina">Abrir en Google Maps</a></p></section>
+<a class="btn fix" href="https://wa.me/5493547640113?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20Sweet%20Cupcakes%20%26%20Tea.">WhatsApp</a>
+<footer>Propuesta de diseño hecha por Giuliano Filomeni para Sweet Cupcakes &amp; Tea. No es la página oficial.</footer>
+<script>
+function armar(){var l=[];document.querySelectorAll('#ped .opt').forEach(function(r){var n=parseInt(r.querySelector('select').value,10);if(n>0)l.push(n+' '+r.dataset.n)});
+var m='Hola, quiero hacer un pedido en Sweet Cupcakes & Tea: '+(l.length?l.join(', '):'(te cuento por acá)')+'. ¿Para cuándo lo tienen?';
+document.getElementById('go').href='https://wa.me/5493547640113?text='+encodeURIComponent(m);
+document.getElementById('res').textContent=l.length?'Tu pedido: '+l.join(' · '):'Elegí cantidades para armar tu pedido';}
+document.querySelectorAll('#ped select').forEach(function(s){s.addEventListener('change',armar)});armar();</script>
+</body></html>
